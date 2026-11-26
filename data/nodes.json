@@ -1,0 +1,691 @@
+{
+  "meta": {
+    "title": "Virtual Tour Museum Brawijaya 360°",
+    "startNode": "1",
+    "imageFormat": "image360/{id}.JPG",
+    "assetVersion": "2026112702",
+    "guidedTourOrder": [
+      "1", "B", "2", "3", "4", "A", "5", "6", "7", "8", "9", "10", "11",
+      "12", "13", "14", "18", "19", "17", "16", "21", "22", "23", "24",
+      "25", "26", "27", "28", "15", "29", "30", "31", "32", "33", "34",
+      "35", "36", "37", "38", "39", "40", "41", "42"
+    ]
+  },
+  "nodes": {
+    "1": {
+      "id": "1",
+      "title": "Halaman Depan & Monumen Tank",
+      "zone": "Halaman Luar",
+      "image": "image360/1.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 41, "y": 95 },
+      "neighbors": ["B", "A"],
+      "hotspots": [
+        { "target": "B", "yaw": 270, "pitch": -6, "label": "Sayap Barat Halaman (B)" },
+        { "target": "A", "yaw": 95, "pitch": -6, "label": "Sayap Timur Halaman (A)" }
+      ],
+      "infoMarkers": [
+        {
+          "id": "info-tank-amfibi",
+          "title": "Tank Amfibi PT-76 & Senjata Artileri",
+          "yaw": 35,
+          "pitch": 2,
+          "subtitle": "Koleksi Alutsista Halaman Depan Museum Brawijaya",
+          "description": "Di halaman depan Museum Brawijaya terpajang alutsista bersejarah termasuk Tank Amfibi PT-76 dan meriam artileri pertahanan udara. Kendaraan tempur ini menjadi saksi bisu operasi militer mempertahankan kedaulatan Republik Indonesia serta simbol ketangguhan Korps Marinir dan Kodam V/Brawijaya.",
+          "year": "Era 1950 - 1965",
+          "location": "Taman Senjata Halaman Depan (Node 1)",
+          "audioSrc": "",
+          "narrationText": "Selamat datang di Museum Brawijaya Malang. Di hadapan Anda terdapat koleksi alutsista halaman depan, termasuk Tank Amfibi dan meriam pertahanan yang pernah digunakan dalam berbagai operasi militer menjaga kedaulatan Republik Indonesia."
+        }
+      ]
+    },
+    "B": {
+      "id": "B",
+      "title": "Halaman Barat",
+      "zone": "Halaman Luar",
+      "image": "image360/B.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 28, "y": 95 },
+      "neighbors": ["1", "2"],
+      "hotspots": [
+        { "target": "1", "yaw": 90, "pitch": -6, "label": "Halaman Depan Utama (1)" },
+        { "target": "2", "yaw": 22, "pitch": -6, "label": "Koridor Masuk Barat (2)" }
+      ],
+      "infoMarkers": []
+    },
+    "A": {
+      "id": "A",
+      "title": "Halaman Timur",
+      "zone": "Halaman Luar",
+      "image": "image360/A.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 53, "y": 96 },
+      "neighbors": ["1", "4"],
+      "hotspots": [
+        { "target": "1", "yaw": 275, "pitch": -6, "label": "Halaman Depan Utama (1)" },
+        { "target": "4", "yaw": 350, "pitch": -6, "label": "Koridor Masuk Timur (4)" }
+      ],
+      "infoMarkers": []
+    },
+    "2": {
+      "id": "2",
+      "title": "Jalur Masuk Barat",
+      "zone": "Teras Depan",
+      "image": "image360/2.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 32, "y": 85 },
+      "neighbors": ["B", "3"],
+      "hotspots": [
+        { "target": "B", "yaw": 202, "pitch": -6, "label": "Halaman Barat (B)" },
+        { "target": "3", "yaw": 90, "pitch": -6, "label": "Teras Utama Museum (3)" }
+      ],
+      "infoMarkers": []
+    },
+    "3": {
+      "id": "3",
+      "title": "Teras Utama & Pintu Masuk",
+      "zone": "Teras Depan",
+      "image": "image360/3.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 41, "y": 85 },
+      "neighbors": ["2", "4", "5"],
+      "hotspots": [
+        { "target": "2", "yaw": 270, "pitch": -6, "label": "Jalur Masuk Barat (2)" },
+        { "target": "4", "yaw": 90, "pitch": -6, "label": "Jalur Masuk Timur (4)" },
+        { "target": "5", "yaw": 0, "pitch": -6, "label": "Masuk ke Lobby Utama (5)" }
+      ],
+      "infoMarkers": []
+    },
+    "4": {
+      "id": "4",
+      "title": "Jalur Masuk Timur",
+      "zone": "Teras Depan",
+      "image": "image360/4.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 51, "y": 85 },
+      "neighbors": ["3", "A"],
+      "hotspots": [
+        { "target": "3", "yaw": 270, "pitch": -6, "label": "Teras Utama Museum (3)" },
+        { "target": "A", "yaw": 170, "pitch": -6, "label": "Halaman Timur (A)" }
+      ],
+      "infoMarkers": []
+    },
+    "5": {
+      "id": "5",
+      "title": "Lobby Utama Museum Brawijaya",
+      "zone": "Lobby Utama",
+      "image": "image360/5.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 41, "y": 65 },
+      "neighbors": ["3", "29", "6"],
+      "hotspots": [
+        { "target": "3", "yaw": 180, "pitch": -6, "label": "Keluar ke Teras Utama (3)" },
+        { "target": "29", "yaw": 270, "pitch": -6, "label": "Galeri Sayap Kiri / Barat (29)" },
+        { "target": "6", "yaw": 90, "pitch": -6, "label": "Galeri Sayap Kanan / Timur (6)" }
+      ],
+      "infoMarkers": [
+        {
+          "id": "info-lobby-utama",
+          "title": "Lobby Utama & Lambang Kodam V/Brawijaya",
+          "yaw": 0,
+          "pitch": 5,
+          "subtitle": "Citra Уtama & Relief Perjuangan Jawa Timur",
+          "description": "Ruang Lobby Utama menyambut pengunjung dengan patung dan relief sejarah perjuangan rakyat Jawa Timur bersama TNI. Museum Brawijaya didirikan atas prakarsa Brigjen TNI (Purn) Soerachman pada tahun 1962 dan diresmikan pada 4 Mei 1968 dengan semboyan 'Citra Uthama'.",
+          "year": "Diresmikan 4 Mei 1968",
+          "location": "Ruang Lobby Utama (Node 5)",
+          "audioSrc": "",
+          "narrationText": "Anda kini berada di Lobby Utama Museum Brawijaya. Museum ini diresmikan pada tanggal 4 Mei 1968 dengan semboyan Citra Uthama. Dari ruangan ini Anda dapat menuju Ruang Pameran Timur, Ruang Pameran Barat, atau menuju Halaman Tengah tempat Gerbong Maut berada."
+        }
+      ]
+    },
+    "6": {
+      "id": "6",
+      "title": "Koridor Timur Lobby",
+      "zone": "Sayap Timur",
+      "image": "image360/6.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 49, "y": 65 },
+      "neighbors": ["5", "7"],
+      "hotspots": [
+        { "target": "5", "yaw": 270, "pitch": -6, "label": "Lobby Utama (5)" },
+        { "target": "7", "yaw": 90, "pitch": -6, "label": "Persimpangan Timur (7)" }
+      ],
+      "infoMarkers": []
+    },
+    "7": {
+      "id": "7",
+      "title": "Persimpangan Galeri Timur",
+      "zone": "Sayap Timur",
+      "image": "image360/7.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 58, "y": 65 },
+      "neighbors": ["6", "8"],
+      "hotspots": [
+        { "target": "6", "yaw": 270, "pitch": -6, "label": "Koridor Timur Lobby (6)" },
+        { "target": "8", "yaw": 51, "pitch": -6, "label": "Halaman Tengah & Gerbong Maut (8)" }
+      ],
+      "infoMarkers": []
+    },
+    "8": {
+      "id": "8",
+      "title": "Area Monumen Gerbong Maut & Taman Tengah",
+      "zone": "Halaman Tengah",
+      "image": "image360/8.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 68, "y": 57 },
+      "neighbors": ["7", "9", "14", "18"],
+      "hotspots": [
+        { "target": "7", "yaw": 231, "pitch": -6, "label": "Persimpangan Galeri Timur (7)" },
+        { "target": "9", "yaw": 90, "pitch": -6, "label": "Jalur Galeri Timur (9)" },
+        { "target": "14", "yaw": 167, "pitch": -6, "label": "Ruang Koleksi Selatan (14)" },
+        { "target": "18", "yaw": 0, "pitch": -6, "label": "Koridor Tengah Utara (18)" }
+      ],
+      "infoMarkers": [
+        {
+          "id": "info-gerbong-maut",
+          "title": "Monumen Gerbong Maut Bondowoso",
+          "yaw": 45,
+          "pitch": 4,
+          "subtitle": "Tragedi Kemanusiaan 23 November 1947 (GR 10152)",
+          "description": "Gerbong Maut (berkode GR 10152) adalah saksi bisu tragedi tanggal 23 November 1947, ketika 100 pejuang kemerdekaan Indonesia dipindahkan oleh tentara Belanda dari Penjara Bondowoso menuju Surabaya dalam tiga gerbong barang tertutup rapat tanpa ventilasi udara. Akibat panas dan kehabisan oksigen, 46 pejuang gugur sebagai kusuma bangsa.",
+          "year": "23 November 1947",
+          "location": "Halaman Tengah Museum (Node 8)",
+          "audioSrc": "",
+          "narrationText": "Di titik ini terdapat koleksi paling ikonik Museum Brawijaya, yaitu Gerbong Maut berkode G R 10152. Pada 23 November 1947, seratus pejuang Indonesia dikunci di dalam tiga gerbong kereta barang tertutup dari Bondowoso menuju Surabaya. Empat puluh enam pejuang gugur akibat kehabisan oksigen dan panas yang menyengat."
+        }
+      ]
+    },
+    "9": {
+      "id": "9",
+      "title": "Koridor Sayap Timur 1",
+      "zone": "Sayap Timur",
+      "image": "image360/9.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 77, "y": 57 },
+      "neighbors": ["8", "10"],
+      "hotspots": [
+        { "target": "8", "yaw": 270, "pitch": -6, "label": "Area Gerbong Maut (8)" },
+        { "target": "10", "yaw": 90, "pitch": -6, "label": "Koridor Sayap Timur 2 (10)" }
+      ],
+      "infoMarkers": []
+    },
+    "10": {
+      "id": "10",
+      "title": "Koridor Sayap Timur 2",
+      "zone": "Sayap Timur",
+      "image": "image360/10.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 87, "y": 57 },
+      "neighbors": ["9", "11"],
+      "hotspots": [
+        { "target": "9", "yaw": 270, "pitch": -6, "label": "Koridor Sayap Timur 1 (9)" },
+        { "target": "11", "yaw": 90, "pitch": -6, "label": "Simpang Sayap Timur (11)" }
+      ],
+      "infoMarkers": []
+    },
+    "11": {
+      "id": "11",
+      "title": "Simpang Sayap Timur",
+      "zone": "Sayap Timur",
+      "image": "image360/11.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 97, "y": 57 },
+      "neighbors": ["10", "12", "15"],
+      "hotspots": [
+        { "target": "10", "yaw": 270, "pitch": -6, "label": "Koridor Sayap Timur 2 (10)" },
+        { "target": "12", "yaw": 201, "pitch": -6, "label": "Galeri Tenggara 1 (12)" },
+        { "target": "15", "yaw": 351, "pitch": -6, "label": "Galeri Timur Tengah (15)" }
+      ],
+      "infoMarkers": []
+    },
+    "12": {
+      "id": "12",
+      "title": "Galeri Tenggara 1",
+      "zone": "Galeri Tenggara",
+      "image": "image360/12.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 92, "y": 70 },
+      "neighbors": ["11", "13"],
+      "hotspots": [
+        { "target": "11", "yaw": 21, "pitch": -6, "label": "Simpang Sayap Timur (11)" },
+        { "target": "13", "yaw": 270, "pitch": -6, "label": "Galeri Tenggara 2 (13)" }
+      ],
+      "infoMarkers": []
+    },
+    "13": {
+      "id": "13",
+      "title": "Galeri Tenggara 2",
+      "zone": "Galeri Tenggara",
+      "image": "image360/13.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 81, "y": 70 },
+      "neighbors": ["12", "14"],
+      "hotspots": [
+        { "target": "12", "yaw": 90, "pitch": -6, "label": "Galeri Tenggara 1 (12)" },
+        { "target": "14", "yaw": 270, "pitch": -6, "label": "Galeri Tenggara 3 (14)" }
+      ],
+      "infoMarkers": []
+    },
+    "14": {
+      "id": "14",
+      "title": "Galeri Tenggara 3",
+      "zone": "Galeri Tenggara",
+      "image": "image360/14.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 71, "y": 70 },
+      "neighbors": ["13", "8"],
+      "hotspots": [
+        { "target": "13", "yaw": 90, "pitch": -6, "label": "Galeri Tenggara 2 (13)" },
+        { "target": "8", "yaw": 347, "pitch": -6, "label": "Area Gerbong Maut (8)" }
+      ],
+      "infoMarkers": []
+    },
+    "15": {
+      "id": "15",
+      "title": "Simpang Galeri Timur Tengah",
+      "zone": "Galeri Timur",
+      "image": "image360/15.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 95, "y": 45 },
+      "neighbors": ["11", "16", "28"],
+      "hotspots": [
+        { "target": "11", "yaw": 171, "pitch": -6, "label": "Simpang Sayap Timur (11)" },
+        { "target": "16", "yaw": 270, "pitch": -6, "label": "Simpang Galeri Dalam (16)" },
+        { "target": "28", "yaw": 0, "pitch": -6, "label": "Ruang Koleksi Timur Laut (28)" }
+      ],
+      "infoMarkers": [
+        {
+          "id": "info-senjata-rampasan",
+          "title": "Koleksi Senjata Pejuang & Rampasan Perang",
+          "yaw": 120,
+          "pitch": 2,
+          "subtitle": "Senjata Api Rakitan, Bambu Runcing, dan Senjata Sekutu/Jepang",
+          "description": "Galeri Timur menampilkan ratusan pucuk senjata api ringan hingga berat hasil rampasan dari tentara Jepang dan Belanda pada periode Perang Kemerdekaan 1945–1949, berdampingan dengan senjata tradisional pejuang rakyat Jawa Timur.",
+          "year": "Periode 1945 - 1949",
+          "location": "Galeri Timur (Node 15)",
+          "audioSrc": "",
+          "narrationText": "Di ruang galeri timur ini tersimpan berbagai senjata hasil rampasan perang kemerdekaan antara tahun 1945 hingga 1949, mulai dari senapan mesin, mortir, hingga perlengkapan komunikasi lapangan."
+        }
+      ]
+    },
+    "16": {
+      "id": "16",
+      "title": "Simpang Galeri Timur Dalam",
+      "zone": "Galeri Timur",
+      "image": "image360/16.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 87, "y": 45 },
+      "neighbors": ["15", "17", "21"],
+      "hotspots": [
+        { "target": "15", "yaw": 90, "pitch": -6, "label": "Simpang Galeri Timur Tengah (15)" },
+        { "target": "17", "yaw": 270, "pitch": -6, "label": "Koridor Tengah Timur (17)" },
+        { "target": "21", "yaw": 0, "pitch": -6, "label": "Galeri Sayap Timur Laut 1 (21)" }
+      ],
+      "infoMarkers": []
+    },
+    "17": {
+      "id": "17",
+      "title": "Koridor Tengah Timur",
+      "zone": "Halaman Tengah",
+      "image": "image360/17.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 77, "y": 45 },
+      "neighbors": ["16", "18"],
+      "hotspots": [
+        { "target": "16", "yaw": 90, "pitch": -6, "label": "Simpang Galeri Timur Dalam (16)" },
+        { "target": "18", "yaw": 270, "pitch": -6, "label": "Simpang Taman Tengah (18)" }
+      ],
+      "infoMarkers": []
+    },
+    "18": {
+      "id": "18",
+      "title": "Simpang Taman Tengah & Perahu Segigir",
+      "zone": "Halaman Tengah",
+      "image": "image360/18.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 68, "y": 45 },
+      "neighbors": ["17", "8", "19"],
+      "hotspots": [
+        { "target": "17", "yaw": 90, "pitch": -6, "label": "Koridor Tengah Timur (17)" },
+        { "target": "8", "yaw": 180, "pitch": -6, "label": "Area Gerbong Maut (8)" },
+        { "target": "19", "yaw": 0, "pitch": -6, "label": "Anjungan Koleksi Tengah (19)" }
+      ],
+      "infoMarkers": []
+    },
+    "19": {
+      "id": "19",
+      "title": "Anjungan Koleksi Halaman Tengah",
+      "zone": "Halaman Tengah",
+      "image": "image360/19.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 68, "y": 36 },
+      "neighbors": ["18"],
+      "hotspots": [
+        { "target": "18", "yaw": 180, "pitch": -6, "label": "Kembali ke Simpang Taman Tengah (18)" }
+      ],
+      "infoMarkers": []
+    },
+    "21": {
+      "id": "21",
+      "title": "Galeri Timur Laut 1",
+      "zone": "Galeri Timur Laut",
+      "image": "image360/21.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 87, "y": 31 },
+      "neighbors": ["16", "22"],
+      "hotspots": [
+        { "target": "16", "yaw": 180, "pitch": -6, "label": "Simpang Galeri Timur Dalam (16)" },
+        { "target": "22", "yaw": 0, "pitch": -6, "label": "Galeri Timur Laut 2 (22)" }
+      ],
+      "infoMarkers": []
+    },
+    "22": {
+      "id": "22",
+      "title": "Galeri Timur Laut 2",
+      "zone": "Galeri Timur Laut",
+      "image": "image360/22.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 87, "y": 21 },
+      "neighbors": ["21", "23"],
+      "hotspots": [
+        { "target": "21", "yaw": 180, "pitch": -6, "label": "Galeri Timur Laut 1 (21)" },
+        { "target": "23", "yaw": 0, "pitch": -6, "label": "Galeri Timur Laut 3 (23)" }
+      ],
+      "infoMarkers": []
+    },
+    "23": {
+      "id": "23",
+      "title": "Galeri Timur Laut 3",
+      "zone": "Galeri Timur Laut",
+      "image": "image360/23.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 87, "y": 12 },
+      "neighbors": ["22", "24"],
+      "hotspots": [
+        { "target": "22", "yaw": 180, "pitch": -6, "label": "Galeri Timur Laut 2 (22)" },
+        { "target": "24", "yaw": 0, "pitch": -6, "label": "Galeri Timur Laut 4 (24)" }
+      ],
+      "infoMarkers": []
+    },
+    "24": {
+      "id": "24",
+      "title": "Sudut Utara Galeri Timur 1",
+      "zone": "Galeri Timur Laut",
+      "image": "image360/24.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 87, "y": 3 },
+      "neighbors": ["23", "25"],
+      "hotspots": [
+        { "target": "23", "yaw": 180, "pitch": -6, "label": "Galeri Timur Laut 3 (23)" },
+        { "target": "25", "yaw": 90, "pitch": -6, "label": "Sudut Utara Galeri Timur 2 (25)" }
+      ],
+      "infoMarkers": []
+    },
+    "25": {
+      "id": "25",
+      "title": "Sudut Utara Galeri Timur 2",
+      "zone": "Galeri Timur Laut",
+      "image": "image360/25.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 95, "y": 3 },
+      "neighbors": ["24", "26"],
+      "hotspots": [
+        { "target": "24", "yaw": 270, "pitch": -6, "label": "Sudut Utara Galeri Timur 1 (24)" },
+        { "target": "26", "yaw": 180, "pitch": -6, "label": "Galeri Timur Laut 5 (26)" }
+      ],
+      "infoMarkers": []
+    },
+    "26": {
+      "id": "26",
+      "title": "Galeri Timur Laut 5",
+      "zone": "Galeri Timur Laut",
+      "image": "image360/26.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 95, "y": 12 },
+      "neighbors": ["25", "27"],
+      "hotspots": [
+        { "target": "25", "yaw": 0, "pitch": -6, "label": "Sudut Utara Galeri Timur 2 (25)" },
+        { "target": "27", "yaw": 180, "pitch": -6, "label": "Galeri Timur Laut 6 (27)" }
+      ],
+      "infoMarkers": []
+    },
+    "27": {
+      "id": "27",
+      "title": "Galeri Timur Laut 6",
+      "zone": "Galeri Timur Laut",
+      "image": "image360/27.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 95, "y": 21 },
+      "neighbors": ["26", "28"],
+      "hotspots": [
+        { "target": "26", "yaw": 0, "pitch": -6, "label": "Galeri Timur Laut 5 (26)" },
+        { "target": "28", "yaw": 180, "pitch": -6, "label": "Galeri Timur Laut 7 (28)" }
+      ],
+      "infoMarkers": []
+    },
+    "28": {
+      "id": "28",
+      "title": "Galeri Timur Laut 7",
+      "zone": "Galeri Timur Laut",
+      "image": "image360/28.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 95, "y": 31 },
+      "neighbors": ["27", "15"],
+      "hotspots": [
+        { "target": "27", "yaw": 0, "pitch": -6, "label": "Galeri Timur Laut 6 (27)" },
+        { "target": "15", "yaw": 180, "pitch": -6, "label": "Simpang Galeri Timur Tengah (15)" }
+      ],
+      "infoMarkers": []
+    },
+    "29": {
+      "id": "29",
+      "title": "Koridor Barat Lobby",
+      "zone": "Sayap Barat",
+      "image": "image360/29.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 33, "y": 65 },
+      "neighbors": ["5", "30"],
+      "hotspots": [
+        { "target": "5", "yaw": 90, "pitch": -6, "label": "Lobby Utama (5)" },
+        { "target": "30", "yaw": 270, "pitch": -6, "label": "Simpang Galeri Barat (30)" }
+      ],
+      "infoMarkers": []
+    },
+    "30": {
+      "id": "30",
+      "title": "Simpang Galeri Barat",
+      "zone": "Sayap Barat",
+      "image": "image360/30.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 19, "y": 65 },
+      "neighbors": ["29", "31", "42"],
+      "hotspots": [
+        { "target": "29", "yaw": 90, "pitch": -6, "label": "Koridor Barat Lobby (29)" },
+        { "target": "31", "yaw": 270, "pitch": -6, "label": "Sudut Barat Daya Galeri (31)" },
+        { "target": "42", "yaw": 345, "pitch": -6, "label": "Koridor Dalam Galeri Barat (42)" }
+      ],
+      "infoMarkers": [
+        {
+          "id": "info-galeri-barat",
+          "title": "Ruang Koleksi Sejarah Kodam V/Brawijaya",
+          "yaw": 310,
+          "pitch": 3,
+          "subtitle": "Dokumentasi Pangdam, Panji Militer & Operasi Penumpasan Pemberontakan",
+          "description": "Galeri Sayap Barat memamerkan benda-benda bersejarah perjalanan Kodam V/Brawijaya sejak masa pembentukan Divisi Jawa Timur, pakaian dinas para tokoh militer, peta operasi penumpasan pemberontakan, serta benda-benda peninggalan masa perjuangan mempertahankan kemerdekaan.",
+          "year": "1945 - Masa Kini",
+          "location": "Galeri Sayap Barat (Node 30)",
+          "audioSrc": "",
+          "narrationText": "Selamat datang di Galeri Sayap Barat. Ruangan ini memuat dokumentasi lengkap perjalanan sejarah Kodam Lima Brawijaya, koleksi seragam, lambang satuan, serta diorama operasi militer dalam menjaga keutuhan Negara Kesatuan Republik Indonesia."
+        }
+      ]
+    },
+    "31": {
+      "id": "31",
+      "title": "Galeri Barat 1",
+      "zone": "Galeri Barat",
+      "image": "image360/31.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 2, "y": 65 },
+      "neighbors": ["30", "32"],
+      "hotspots": [
+        { "target": "30", "yaw": 90, "pitch": -6, "label": "Simpang Galeri Barat (30)" },
+        { "target": "32", "yaw": 0, "pitch": -6, "label": "Galeri Barat 2 (32)" }
+      ],
+      "infoMarkers": []
+    },
+    "32": {
+      "id": "32",
+      "title": "Galeri Barat 2",
+      "zone": "Galeri Barat",
+      "image": "image360/32.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 2, "y": 50 },
+      "neighbors": ["31", "33"],
+      "hotspots": [
+        { "target": "31", "yaw": 180, "pitch": -6, "label": "Galeri Barat 1 (31)" },
+        { "target": "33", "yaw": 0, "pitch": -6, "label": "Galeri Barat 3 (33)" }
+      ],
+      "infoMarkers": []
+    },
+    "33": {
+      "id": "33",
+      "title": "Galeri Barat 3",
+      "zone": "Galeri Barat",
+      "image": "image360/33.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 2, "y": 37 },
+      "neighbors": ["32", "34"],
+      "hotspots": [
+        { "target": "32", "yaw": 180, "pitch": -6, "label": "Galeri Barat 2 (32)" },
+        { "target": "34", "yaw": 0, "pitch": -6, "label": "Galeri Barat 4 (34)" }
+      ],
+      "infoMarkers": []
+    },
+    "34": {
+      "id": "34",
+      "title": "Galeri Barat 4",
+      "zone": "Galeri Barat",
+      "image": "image360/34.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 2, "y": 27 },
+      "neighbors": ["33", "35"],
+      "hotspots": [
+        { "target": "33", "yaw": 180, "pitch": -6, "label": "Galeri Barat 3 (33)" },
+        { "target": "35", "yaw": 0, "pitch": -6, "label": "Galeri Barat 5 (35)" }
+      ],
+      "infoMarkers": []
+    },
+    "35": {
+      "id": "35",
+      "title": "Galeri Barat 5",
+      "zone": "Galeri Barat",
+      "image": "image360/35.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 2, "y": 16 },
+      "neighbors": ["34", "36"],
+      "hotspots": [
+        { "target": "34", "yaw": 180, "pitch": -6, "label": "Galeri Barat 4 (34)" },
+        { "target": "36", "yaw": 0, "pitch": -6, "label": "Sudut Barat Laut 1 (36)" }
+      ],
+      "infoMarkers": []
+    },
+    "36": {
+      "id": "36",
+      "title": "Sudut Barat Laut 1",
+      "zone": "Galeri Barat",
+      "image": "image360/36.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 2, "y": 5 },
+      "neighbors": ["35", "37"],
+      "hotspots": [
+        { "target": "35", "yaw": 180, "pitch": -6, "label": "Galeri Barat 5 (35)" },
+        { "target": "37", "yaw": 90, "pitch": -6, "label": "Sudut Barat Laut 2 (37)" }
+      ],
+      "infoMarkers": []
+    },
+    "37": {
+      "id": "37",
+      "title": "Sudut Barat Laut 2",
+      "zone": "Galeri Barat",
+      "image": "image360/37.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 12, "y": 5 },
+      "neighbors": ["36", "38"],
+      "hotspots": [
+        { "target": "36", "yaw": 270, "pitch": -6, "label": "Sudut Barat Laut 1 (36)" },
+        { "target": "38", "yaw": 180, "pitch": -6, "label": "Galeri Barat Dalam 1 (38)" }
+      ],
+      "infoMarkers": []
+    },
+    "38": {
+      "id": "38",
+      "title": "Galeri Barat Dalam 1",
+      "zone": "Galeri Barat",
+      "image": "image360/38.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 12, "y": 16 },
+      "neighbors": ["37", "39"],
+      "hotspots": [
+        { "target": "37", "yaw": 0, "pitch": -6, "label": "Sudut Barat Laut 2 (37)" },
+        { "target": "39", "yaw": 180, "pitch": -6, "label": "Galeri Barat Dalam 2 (39)" }
+      ],
+      "infoMarkers": []
+    },
+    "39": {
+      "id": "39",
+      "title": "Galeri Barat Dalam 2",
+      "zone": "Galeri Barat",
+      "image": "image360/39.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 12, "y": 24 },
+      "neighbors": ["38", "40"],
+      "hotspots": [
+        { "target": "38", "yaw": 0, "pitch": -6, "label": "Galeri Barat Dalam 1 (38)" },
+        { "target": "40", "yaw": 180, "pitch": -6, "label": "Galeri Barat Dalam 3 (40)" }
+      ],
+      "infoMarkers": []
+    },
+    "40": {
+      "id": "40",
+      "title": "Galeri Barat Dalam 3",
+      "zone": "Galeri Barat",
+      "image": "image360/40.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 12, "y": 34 },
+      "neighbors": ["39", "41"],
+      "hotspots": [
+        { "target": "39", "yaw": 0, "pitch": -6, "label": "Galeri Barat Dalam 2 (39)" },
+        { "target": "41", "yaw": 158, "pitch": -6, "label": "Galeri Barat Dalam 4 (41)" }
+      ],
+      "infoMarkers": []
+    },
+    "41": {
+      "id": "41",
+      "title": "Galeri Barat Dalam 4",
+      "zone": "Galeri Barat",
+      "image": "image360/41.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 16, "y": 44 },
+      "neighbors": ["40", "42"],
+      "hotspots": [
+        { "target": "40", "yaw": 338, "pitch": -6, "label": "Galeri Barat Dalam 3 (40)" },
+        { "target": "42", "yaw": 180, "pitch": -6, "label": "Galeri Barat Dalam 5 (42)" }
+      ],
+      "infoMarkers": []
+    },
+    "42": {
+      "id": "42",
+      "title": "Galeri Barat Dalam 5",
+      "zone": "Galeri Barat",
+      "image": "image360/42.JPG",
+      "defaultRotation": "0 0 0",
+      "map": { "x": 16, "y": 54 },
+      "neighbors": ["41", "30"],
+      "hotspots": [
+        { "target": "41", "yaw": 0, "pitch": -6, "label": "Galeri Barat Dalam 4 (41)" },
+        { "target": "30", "yaw": 165, "pitch": -6, "label": "Simpang Galeri Barat (30)" }
+      ],
+      "infoMarkers": []
+    }
+  }
+}

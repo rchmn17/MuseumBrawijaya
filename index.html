@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Virtual Tour Museum Brawijaya 360°</title>
+  <meta name="description"
+    content="Eksplorasi Virtual Tour 360° Interaktif Museum Brawijaya Malang dengan dukungan WebVR, Audio Guide, dan Denah Spasial." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <!-- A-Frame 1.6.0 via CDN -->
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  <link rel="stylesheet" href="style.css?v=2" />
+</head>
+
+<body>
+
+  <!-- LAYAR TRANSISI FADE-TO-BLACK (350ms) -->
+  <div id="fade-overlay" class="fade-overlay" aria-hidden="true"></div>
+
+  <!-- LOADING INDICATOR -->
+  <div id="loading-toast" class="loading-toast hidden" role="status" aria-live="polite">
+    <span class="spinner"></span>
+    <span id="loading-text">Memuat panorama...</span>
+  </div>
+
+  <!-- LANDING SCREEN OVERLAY -->
+  <section id="landing-overlay" class="landing-overlay" aria-label="Layar Pembuka">
+    <div class="landing-backdrop"></div>
+    <div class="landing-card glass-panel">
+      <div class="museum-badge">
+        <span class="badge-dot"></span>
+        <span>KODAM V/BRAWIJAYA • MALANG</span>
+      </div>
+      <h1 class="landing-title">Virtual Tour Museum Brawijaya 360°</h1>
+      <p class="landing-motto">“CITRA UTHAMA”</p>
+      <p class="landing-desc">
+        Jelajahi 43 titik panorama 360° bersejarah perjuangan kemerdekaan Indonesia di Jawa Timur.
+        Dilengkapi dengan navigasi spasial 3D, pemandu audio sejarah artefak, denah interaktif, dan dukungan penuh WebXR
+        / Mode VR.
+      </p>
+
+      <div class="landing-highlights">
+        <div class="highlight-item">
+          <span class="highlight-num">43</span>
+          <span class="highlight-label">Titik Panorama 360°</span>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-num">3D</span>
+          <span class="highlight-label">Navigasi &amp; Gaze VR</span>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-num">Audio</span>
+          <span class="highlight-label">Pemandu Sejarah</span>
+        </div>
+      </div>
+
+      <div class="landing-actions">
+        <button id="btn-start-tour" class="btn btn-gold" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <span>Mulai Tur Virtual</span>
+        </button>
+        <button id="btn-open-guide-landing" class="btn btn-outline-gold" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <span>Panduan Navigasi</span>
+        </button>
+      </div>
+
+      <p class="landing-footnote">
+        Mendukung Mouse Drag, Sentuhan Layar, Sensor Giroskop Mobile (iOS/Android), &amp; Headset VR.
+      </p>
+    </div>
+  </section>
+
+  <!-- TOP HUD BAR -->
+  <header id="hud-topbar" class="hud-topbar hidden">
+    <div class="hud-brand glass-panel">
+      <div class="brand-emblem">MB</div>
+      <div class="brand-meta">
+        <span class="brand-subtitle" id="hud-node-zone">Halaman Luar</span>
+        <h2 class="brand-node-title" id="hud-node-title">Node 1 — Halaman Depan &amp; Monumen Tank</h2>
+      </div>
+    </div>
+
+    <div class="hud-controls glass-panel">
+      <!-- Mode Toggle: Free vs Guided -->
+      <div class="mode-switch" role="group" aria-label="Pilih Mode Eksplorasi">
+        <button id="btn-mode-free" class="mode-btn active" type="button" title="Bebas memilih jalur hotspot">
+          Free Exploration
+        </button>
+        <button id="btn-mode-guided" class="mode-btn" type="button" title="Ikuti rute kurasi museum secara berurutan">
+          Guided Tour
+        </button>
+      </div>
+
+      <div class="hud-divider"></div>
+
+      <button id="btn-gyro-toggle" class="icon-btn" type="button" title="Aktifkan/Periksa Sensor Giroskop">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9"></circle>
+          <ellipse cx="12" cy="12" rx="9" ry="4"></ellipse>
+          <ellipse cx="12" cy="12" rx="4" ry="9"></ellipse>
+        </svg>
+      </button>
+
+      <button id="btn-audio-ambient" class="icon-btn" type="button" title="Suara Atmosfer &amp; Efek Audio On/Off"
+        aria-pressed="true">
+        <svg id="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="icon-sound-off" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+
+      <button id="btn-open-guide-hud" class="icon-btn" type="button" title="Panduan Navigasi">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      </button>
+
+      <button id="btn-open-settings" class="btn btn-outline-gold btn-sm" type="button"
+        title="Setelan &amp; Kalibrasi Rotasi 360°">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path
+            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+          </path>
+        </svg>
+        <span>Setelan</span>
+      </button>
+
+      <button id="btn-enter-vr" class="btn btn-gold btn-sm" type="button" title="Masuk ke Mode WebVR / Cardboard">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="6" width="20" height="12" rx="3"></rect>
+          <circle cx="8" cy="12" r="2"></circle>
+          <circle cx="16" cy="12" r="2"></circle>
+          <path d="M10 15h4"></path>
+        </svg>
+        <span>Mode VR</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- GUIDED TOUR BAR (BOTTOM CENTER) -->
+  <nav id="guided-bar" class="guided-bar glass-panel hidden" aria-label="Navigasi Tur Terpandu">
+    <button id="btn-guided-prev" class="btn btn-outline-gold btn-sm" type="button">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      <span>Sebelumnya</span>
+    </button>
+    <div class="guided-status">
+      <span class="guided-badge">GUIDED TOUR</span>
+      <span id="guided-step-text" class="guided-step">Titik 1 / 43 — Node 1</span>
+    </div>
+    <button id="btn-guided-next" class="btn btn-gold btn-sm" type="button">
+      <span>Selanjutnya</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- QUICK ARTIFACT SHORTCUTS (BOTTOM RIGHT) -->
+  <aside id="artifact-dock" class="artifact-dock glass-panel hidden" aria-label="Titik Artefak Penting">
+    <div class="dock-header">
+      <span class="dock-title">Artefak &amp; Info Sejarah</span>
+    </div>
+    <div class="dock-list">
+      <button class="dock-chip" type="button" data-teleport-node="1" data-open-info="info-tank-amfibi">
+        <span class="chip-node">Node 1</span>
+        <span class="chip-name">Tank Amfibi</span>
+      </button>
+      <button class="dock-chip" type="button" data-teleport-node="5" data-open-info="info-lobby-utama">
+        <span class="chip-node">Node 5</span>
+        <span class="chip-name">Lobby Utama</span>
+      </button>
+      <button class="dock-chip" type="button" data-teleport-node="8" data-open-info="info-gerbong-maut">
+        <span class="chip-node">Node 8</span>
+        <span class="chip-name">Gerbong Maut</span>
+      </button>
+      <button class="dock-chip" type="button" data-teleport-node="15" data-open-info="info-senjata-rampasan">
+        <span class="chip-node">Node 15</span>
+        <span class="chip-name">Galeri Senjata</span>
+      </button>
+      <button class="dock-chip" type="button" data-teleport-node="30" data-open-info="info-galeri-barat">
+        <span class="chip-node">Node 30</span>
+        <span class="chip-name">Galeri Barat</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- PANEL SETELAN & KALIBRASI ROTASI 360 REAL-TIME -->
+  <aside id="settings-panel" class="settings-panel glass-panel hidden" aria-label="Setelan Kalibrasi Rotasi 360">
+    <div class="settings-header">
+      <div class="settings-title-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2.2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path
+            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z">
+          </path>
+        </svg>
+        <span class="settings-title">Setelan &amp; Kalibrasi 360°</span>
+      </div>
+      <button id="btn-close-settings" class="settings-close-btn" type="button" title="Tutup Setelan">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="settings-body">
+      <!-- Toggle Aktifkan Mode Kalibrasi Real-Time -->
+      <div class="settings-toggle-row">
+        <div class="toggle-info">
+          <span class="toggle-title">Mode Kalibrasi Real-Time</span>
+          <span class="toggle-desc">Sesuaikan orientasi panorama tiap node secara langsung</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="chk-enable-calibration" />
+          <span class="slider-toggle"></span>
+        </label>
+      </div>
+
+      <!-- Kontrol Kalibrasi (Aktif saat toggle dinyalakan) -->
+      <div id="calibration-controls" class="calibration-controls disabled-panel">
+        <div class="calib-node-banner">
+          <span>Node Aktif:</span>
+          <strong id="calib-node-id">Node 1</strong>
+          <span id="calib-saved-badge" class="calib-saved-badge hidden">Tersimpan</span>
+        </div>
+
+        <!-- Slider Yaw (Rotasi Y Horizontal - 0 s/d 360) -->
+        <div class="calib-control-group">
+          <div class="calib-label-row">
+            <label for="slider-rot-y">Arah Horizontal (Yaw / Y)</label>
+            <div class="calib-num-wrap">
+              <input type="number" id="num-rot-y" class="calib-num-input" min="-360" max="360" step="1" value="0" />
+              <span>°</span>
+            </div>
+          </div>
+          <input type="range" id="slider-rot-y" class="calib-range" min="-180" max="180" step="1" value="0" />
+        </div>
+
+        <!-- Slider Pitch (Rotasi X Vertikal - -90 s/d 90) -->
+        <div class="calib-control-group">
+          <div class="calib-label-row">
+            <label for="slider-rot-x">Kemiringan Vertikal (Pitch / X)</label>
+            <div class="calib-num-wrap">
+              <input type="number" id="num-rot-x" class="calib-num-input" min="-90" max="90" step="1" value="0" />
+              <span>°</span>
+            </div>
+          </div>
+          <input type="range" id="slider-rot-x" class="calib-range" min="-45" max="45" step="1" value="0" />
+        </div>
+
+        <!-- Slider Roll (Rotasi Z Horizon - -90 s/d 90) -->
+        <div class="calib-control-group">
+          <div class="calib-label-row">
+            <label for="slider-rot-z">Kemiringan Horizon (Roll / Z)</label>
+            <div class="calib-num-wrap">
+              <input type="number" id="num-rot-z" class="calib-num-input" min="-90" max="90" step="1" value="0" />
+              <span>°</span>
+            </div>
+          </div>
+          <input type="range" id="slider-rot-z" class="calib-range" min="-45" max="45" step="1" value="0" />
+        </div>
+
+        <!-- Tombol Bantu: Setel Arah Pandang Kamera Saat Ini Sebagai Depan -->
+        <button id="btn-align-camera-front" class="btn btn-outline-gold btn-sm btn-full" type="button"
+          title="Jadikan arah pandangan kamera Anda saat ini sebagai titik tengah/depan panorama">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <circle cx="12" cy="12" r="3"></circle>
+            <line x1="12" y1="2" x2="12" y2="5"></line>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+            <line x1="2" y1="12" x2="5" y2="12"></line>
+            <line x1="19" y1="12" x2="22" y2="12"></line>
+          </svg>
+          <span>Jadikan Arah Pandang Saat Ini Sebagai Depan</span>
+        </button>
+
+        <!-- Baris Tombol Save & Reset -->
+        <div class="calib-action-row">
+          <button id="btn-save-calibration" class="btn btn-gold btn-sm calib-save-btn" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+            <span>Save Node Ini</span>
+          </button>
+          <button id="btn-reset-node-calib" class="btn btn-outline-gold btn-sm" type="button"
+            title="Kembalikan rotasi node ini ke 0 0 0">
+            Reset
+          </button>
+        </div>
+
+        <div class="calib-export-row">
+          <button id="btn-export-nodes-json" class="calib-link-btn" type="button"
+            title="Unduh file nodes.json yang sudah diperbarui">
+            ⬇ Unduh nodes.json
+          </button>
+          <button id="btn-copy-nodes-json" class="calib-link-btn" type="button"
+            title="Salin konfigurasi JSON ke Clipboard">
+            📋 Salin JSON
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- INTERACTIVE MINI-MAP HUD (BOTTOM LEFT) -->
+  <aside id="minimap-panel" class="minimap-panel glass-panel hidden" aria-label="Denah Interaktif Museum">
+    <div class="minimap-header">
+      <div class="minimap-title-wrap">
+        <span class="minimap-indicator"></span>
+        <span class="minimap-title">Denah Spasial Museum</span>
+      </div>
+      <div class="minimap-actions">
+        <span id="minimap-active-badge" class="minimap-badge">Node 1</span>
+        <button id="btn-toggle-minimap" class="minimap-collapse-btn" type="button" title="Ciutkan/Perluas Denah">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="minimap-body" class="minimap-body">
+      <div class="minimap-svg-container">
+        <svg id="minimap-svg" viewBox="-6 -6 112 112" preserveAspectRatio="xMidYMid meet" role="img"
+          aria-label="Graf 43 Node Museum Brawijaya">
+          <!-- Garis koneksi & titik node dirender dinamis oleh app.js -->
+          <g id="minimap-zones">
+            <rect x="-2" y="0" width="22" height="69" rx="3" class="zone-box" />
+            <rect x="64" y="0" width="36" height="74" rx="3" class="zone-box" />
+            <rect x="24" y="60" width="38" height="39" rx="3" class="zone-box" />
+          </g>
+          <g id="minimap-edges"></g>
+          <g id="minimap-nodes"></g>
+        </svg>
+      </div>
+      <div class="minimap-legend">
+        <span class="legend-item"><i class="dot dot-active"></i> Aktif</span>
+        <span class="legend-item"><i class="dot dot-neighbor"></i> Tetangga</span>
+        <span class="legend-item"><i class="dot dot-artifact"></i> Artefak</span>
+        <span class="legend-hint">Klik titik untuk teleport</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MODAL INFORMASI ARTEFAK & AUDIO GUIDE -->
+  <div id="artifact-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"
+    aria-labelledby="artifact-modal-title">
+    <div class="modal-card glass-panel">
+      <button id="btn-close-artifact" class="modal-close-btn" type="button" aria-label="Tutup Modal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-tag-row">
+        <span id="artifact-modal-location" class="modal-tag">Node 1 • Halaman Depan</span>
+        <span id="artifact-modal-year" class="modal-tag modal-tag-outline">1947</span>
+      </div>
+
+      <h3 id="artifact-modal-title" class="modal-title">Judul Artefak</h3>
+      <p id="artifact-modal-subtitle" class="modal-subtitle">Subjudul Koleksi</p>
+
+      <div class="modal-divider"></div>
+
+      <p id="artifact-modal-desc" class="modal-description">
+        Deskripsi sejarah artefak akan tampil di sini.
+      </p>
+
+      <!-- AUDIO GUIDE PLAYER -->
+      <div class="audio-guide-box">
+        <div class="audio-guide-header">
+          <div class="audio-guide-label">
+            <span class="audio-wave" id="audio-wave-indicator">
+              <span></span><span></span><span></span><span></span>
+            </span>
+            <span>Audio Guide Narator Sejarah</span>
+          </div>
+          <span id="audio-status-badge" class="audio-status">Siap Diputar</span>
+        </div>
+
+        <div class="audio-controls-row">
+          <button id="btn-audio-play" class="btn btn-gold btn-sm" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <span>Play</span>
+          </button>
+          <button id="btn-audio-pause" class="btn btn-outline-gold btn-sm" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="6" y="4" width="4" height="16"></rect>
+              <rect x="14" y="4" width="4" height="16"></rect>
+            </svg>
+            <span>Pause</span>
+          </button>
+          <button id="btn-audio-mute" class="btn btn-outline-gold btn-sm" type="button" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+            <span id="audio-mute-label">Mute</span>
+          </button>
+        </div>
+        <audio id="artifact-audio-element" preload="none"></audio>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PANDUAN NAVIGASI -->
+  <div id="guide-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"
+    aria-labelledby="guide-modal-title">
+    <div class="modal-card glass-panel">
+      <button id="btn-close-guide" class="modal-close-btn" type="button" aria-label="Tutup Panduan">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-tag-row">
+        <span class="modal-tag">PANDUAN INTERAKSI</span>
+      </div>
+      <h3 id="guide-modal-title" class="modal-title">Cara Menjelajahi Virtual Tour 360°</h3>
+      <p class="modal-subtitle">Kontrol Multi-Perangkat: Desktop, Smartphone, dan Headset VR</p>
+
+      <div class="guide-grid">
+        <div class="guide-item">
+          <div class="guide-icon">🖱️</div>
+          <div>
+            <h4>Desktop (Mouse &amp; Scroll)</h4>
+            <p>Klik &amp; geser (drag) untuk melihat sekeliling 360°. Gunakan <strong>Scroll Wheel</strong> untuk
+              memperbesar/memperkecil sudut pandang (Zoom FOV). Klik panah emas untuk berpindah titik.</p>
+          </div>
+        </div>
+        <div class="guide-item">
+          <div class="guide-icon">📱</div>
+          <div>
+            <h4>Mobile &amp; Giroskop</h4>
+            <p>Usap layar atau gerakkan ponsel Anda ke segala arah menggunakan sensor <strong>Giroskop</strong>. Ketuk
+              panah navigasi atau titik pada denah untuk berpindah ruangan.</p>
+          </div>
+        </div>
+        <div class="guide-item">
+          <div class="guide-icon">🥽</div>
+          <div>
+            <h4>Mode VR (Gaze Cursor 1.5 Detik)</h4>
+            <p>Saat di Mode VR, arahkan lingkaran bidik tengah (reticle) menatap panah hotspot atau ikon info selama
+              <strong>1,5 detik</strong> hingga cincin emas penuh untuk memilih otomatis. Zoom FOV otomatis dikunci agar
+              bebas <em>motion sickness</em>.
+            </p>
+          </div>
+        </div>
+        <div class="guide-item">
+          <div class="guide-icon">🗺️</div>
+          <div>
+            <h4>Denah Spasial &amp; Audio Guide</h4>
+            <p>Klik titik mana pun pada <strong>Mini-Map</strong> di kiri bawah untuk <em>teleport</em> instan ke 43
+              node, atau klik penanda <strong>[i] Info Artefak</strong> untuk membaca sejarah &amp; mendengarkan narasi
+              audio.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer-actions">
+        <button id="btn-got-it-guide" class="btn btn-gold" type="button">Mengerti &amp; Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- A-FRAME 360 WEBVR SCENE -->
+  <a-scene id="vr-scene" loading-screen="enabled: false"
+    renderer="antialias: true; colorManagement: true; highRefreshRate: true" vr-mode-ui="enabled: true"
+    xr-mode-ui="enabled: true">
+    <!-- PANORAMA 360 SKY -->
+    <a-sky id="panorama-sky" radius="500" segments-width="64" segments-height="64" rotation="0 0 0"
+      material="shader: flat; side: back; npot: true"></a-sky>
+
+    <!-- WADAH HOTSPOT NAVIGASI 3D & MARKER INFO ARTEFAK -->
+    <a-entity id="hotspots-container"></a-entity>
+    <a-entity id="infomarkers-container"></a-entity>
+
+    <!-- RIG KAMERA & GAZE RETICLE CURSOR (1500ms FUSE) -->
+    <a-entity id="camera-rig" position="0 0 0">
+      <a-camera id="main-camera" position="0 1.6 0" fov="80" wasd-controls-enabled="false"
+        look-controls="reverseMouseDrag: false; touchEnabled: true; magicWindowTrackingEnabled: true"
+        cursor="rayOrigin: mouse; fuse: false" raycaster="objects: .clickable">
+        <!-- GAZE CURSOR RETICLE (Untuk Mode VR & Bantuan Bidik Tengah, Fuse 1500ms) -->
+        <a-entity id="gaze-reticle" cursor="fuse: true; fuseTimeout: 1500" raycaster="objects: .clickable; far: 30"
+          position="0 0 -1.2" geometry="primitive: ring; radiusInner: 0.018; radiusOuter: 0.028; segmentsTheta: 48"
+          material="color: #D4AF37; shader: flat; opacity: 0.9"
+          animation__fusing="property: scale; startEvents: fusing; easing: easeInOutQuad; dir: normal; dur: 1500; from: 1 1 1; to: 0.25 0.25 0.25"
+          animation__fusingcolor="property: material.color; startEvents: fusing; dur: 1500; from: #D4AF37; to: #FFF3B0"
+          animation__click="property: scale; startEvents: click; easing: easeOutBack; dur: 220; from: 0.25 0.25 0.25; to: 1 1 1"
+          animation__leave="property: scale; startEvents: mouseleave; easing: easeOutQuad; dur: 200; to: 1 1 1">
+          <!-- Titik tengah reticle -->
+          <a-entity geometry="primitive: circle; radius: 0.004; segments: 16"
+            material="color: #FFFFFF; shader: flat; opacity: 0.95"></a-entity>
+        </a-entity>
+      </a-camera>
+    </a-entity>
+  </a-scene>
+
+  <script src="app.js?v=3"></script>
+</body>
+
+</html>
