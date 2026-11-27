@@ -255,11 +255,40 @@
 
   function loadSavedRotationsFromStorage() {
     const savedMap = getSavedRotationsMap();
+    let hasUnsyncedChanges = false;
     Object.keys(savedMap).forEach((nodeId) => {
       if (AppState.nodesData[nodeId] && typeof savedMap[nodeId] === 'string') {
+        if (AppState.nodesData[nodeId].defaultRotation !== savedMap[nodeId]) {
+          hasUnsyncedChanges = true;
+        }
         AppState.nodesData[nodeId].defaultRotation = savedMap[nodeId];
       }
     });
+
+    // Jika ada kalibrasi di localStorage yang belum tertulis ke data/nodes.json, sinkronkan otomatis ke server lokal
+    if (hasUnsyncedChanges) {
+      persistNodesJsonToServer();
+    }
+  }
+
+  async function persistNodesJsonToServer() {
+    const isLocalhost = ['localhost', '127.0.0.1', '::1'].includes(window.location.hostname) ||
+      window.location.hostname.startsWith('192.168.');
+    if (!isLocalhost) return false;
+
+    try {
+      const jsonStr = buildFullExportJsonString();
+      const res = await fetch('save_nodes.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: jsonStr
+      });
+      if (!res.ok) return false;
+      const result = await res.json();
+      return Boolean(result && result.ok);
+    } catch (_) {
+      return false;
+    }
   }
 
   function syncCalibrationControlsWithNode(nodeId) {
@@ -314,6 +343,12 @@
     DOM.calibSavedBadge.textContent = 'Tersimpan ✓';
     DOM.calibSavedBadge.classList.remove('hidden');
     playUiChime(760, 0.16);
+
+    persistNodesJsonToServer().then((savedToDisk) => {
+      if (savedToDisk && DOM.calibSavedBadge) {
+        DOM.calibSavedBadge.textContent = 'Tersimpan di nodes.json ✓';
+      }
+    });
   }
 
   function resetCurrentNodeCalibration() {
@@ -330,6 +365,7 @@
       localStorage.setItem(AppState.savedRotationsKey, JSON.stringify(savedMap));
     } catch (_) {}
 
+    persistNodesJsonToServer();
     syncCalibrationControlsWithNode(nodeId);
     playUiChime(440, 0.12);
   }
