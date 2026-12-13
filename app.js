@@ -645,7 +645,6 @@
 
     // 1. Buat Hotspot Panah Navigasi 3D (menggunakan ui/ui_penunjuk.png)
     definedHotspots.forEach((hs) => {
-      const targetNode = AppState.nodesData[hs.target];
       const pos = sphericalToCartesian(hs.yaw, hs.pitch !== undefined ? hs.pitch : -6, 4.4);
 
       const wrapper = document.createElement('a-entity');
@@ -674,52 +673,16 @@
       iconBackdrop.setAttribute('material', 'color: #0B0D10; opacity: 0.25; shader: flat; side: double');
       hitPlane.appendChild(iconBackdrop);
 
-      // Badge Kode Node Tujuan di bawah ikon
-      const nodeCodeText = document.createElement('a-text');
-      nodeCodeText.setAttribute('value', `NODE ${hs.target}`);
-      nodeCodeText.setAttribute('align', 'center');
-      nodeCodeText.setAttribute('position', '0 -0.46 0.02');
-      nodeCodeText.setAttribute('width', '2.2');
-      nodeCodeText.setAttribute('color', '#FFFFFF');
-      nodeCodeText.setAttribute('opacity', '0.5');
-      nodeCodeText.setAttribute('font', 'mozillavr');
-
-      // Panel Label Melayang di Atas Hotspot
-      const labelBg = document.createElement('a-plane');
-      labelBg.setAttribute('position', '0 0.56 0');
-      labelBg.setAttribute('width', '2.25');
-      labelBg.setAttribute('height', '0.38');
-      labelBg.setAttribute('material', 'color: #0B0D10; opacity: 0.45; transparent: true; shader: flat');
-
-      const labelText = document.createElement('a-text');
-      const labelTitle = hs.label || (targetNode ? `${targetNode.title} (${hs.target})` : `Node ${hs.target}`);
-      labelText.setAttribute('value', labelTitle);
-      labelText.setAttribute('align', 'center');
-      labelText.setAttribute('position', '0 0 0.02');
-      labelText.setAttribute('width', '2.15');
-      labelText.setAttribute('color', '#FFFFFF');
-      labelText.setAttribute('opacity', '0.5');
-
-      labelBg.appendChild(labelText);
-
       // Interaksi Hover & Gaze (50% idle -> 100% saat hover)
       hitPlane.addEventListener('mouseenter', () => {
         hitPlane.setAttribute('material', 'opacity', 1);
         iconBackdrop.setAttribute('material', 'opacity', 0.55);
-        nodeCodeText.setAttribute('opacity', '1');
-        labelBg.setAttribute('material', 'opacity', 0.9);
-        labelText.setAttribute('opacity', '1');
-        labelBg.setAttribute('scale', '1.08 1.08 1.08');
         playUiChime(640, 0.07);
       });
 
       hitPlane.addEventListener('mouseleave', () => {
         hitPlane.setAttribute('material', 'opacity', 0.5);
         iconBackdrop.setAttribute('material', 'opacity', 0.25);
-        nodeCodeText.setAttribute('opacity', '0.5');
-        labelBg.setAttribute('material', 'opacity', 0.45);
-        labelText.setAttribute('opacity', '0.5');
-        labelBg.setAttribute('scale', '1 1 1');
       });
 
       hitPlane.addEventListener('click', () => {
@@ -727,8 +690,6 @@
       });
 
       wrapper.appendChild(hitPlane);
-      wrapper.appendChild(nodeCodeText);
-      wrapper.appendChild(labelBg);
       DOM.hotspotsContainer.appendChild(wrapper);
     });
 
@@ -753,37 +714,15 @@
         'property: position; dir: alternate; dur: 1400; easing: easeInOutSine; loop: true; from: 0 -0.05 0; to: 0 0.07 0'
       );
 
-      const tagPlane = document.createElement('a-plane');
-      tagPlane.setAttribute('position', '0 0.66 0');
-      tagPlane.setAttribute('width', '2.5');
-      tagPlane.setAttribute('height', '0.42');
-      tagPlane.setAttribute('material', 'color: #101820; opacity: 0.45; transparent: true; shader: flat');
-
-      const tagTitle = document.createElement('a-text');
-      tagTitle.setAttribute('value', `[i] ${marker.title}`);
-      tagTitle.setAttribute('align', 'center');
-      tagTitle.setAttribute('position', '0 0 0.02');
-      tagTitle.setAttribute('width', '2.3');
-      tagTitle.setAttribute('color', '#FFFFFF');
-      tagTitle.setAttribute('opacity', '0.5');
-
-      tagPlane.appendChild(tagTitle);
-
       infoPlane.addEventListener('mouseenter', () => {
         infoPlane.setAttribute('scale', '1.12 1.12 1.12');
         infoPlane.setAttribute('material', 'opacity', 1);
-        tagPlane.setAttribute('material', 'opacity', 0.92);
-        tagTitle.setAttribute('opacity', '1');
-        tagPlane.setAttribute('scale', '1.08 1.08 1.08');
         playUiChime(740, 0.08);
       });
 
       infoPlane.addEventListener('mouseleave', () => {
         infoPlane.setAttribute('scale', '1 1 1');
         infoPlane.setAttribute('material', 'opacity', 0.5);
-        tagPlane.setAttribute('material', 'opacity', 0.45);
-        tagTitle.setAttribute('opacity', '0.5');
-        tagPlane.setAttribute('scale', '1 1 1');
       });
 
       infoPlane.addEventListener('click', () => {
@@ -791,7 +730,6 @@
       });
 
       wrapper.appendChild(infoPlane);
-      wrapper.appendChild(tagPlane);
       DOM.infoMarkersContainer.appendChild(wrapper);
     });
   }
