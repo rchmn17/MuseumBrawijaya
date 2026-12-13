@@ -546,9 +546,10 @@
       }
     }
 
-    // Bersihkan cache internal A-Frame/Three jika ada
+    // Bersihkan cache internal A-Frame/Three jika ada (pertahankan aset UI)
     if (window.THREE && THREE.Cache && THREE.Cache.files) {
       Object.keys(THREE.Cache.files).forEach((key) => {
+        if (key.includes('ui/')) return;
         const keep = Array.from(allowedIds).some((id) => key.endsWith(`/${id}.JPG`) || key.endsWith(`/${id}.jpg`));
         if (!keep) {
           delete THREE.Cache.files[key];
@@ -642,7 +643,7 @@
           label: `Menuju Node ${targetId}`
         }));
 
-    // 1. Buat Hotspot Panah Navigasi 3D
+    // 1. Buat Hotspot Panah Navigasi 3D (menggunakan ui/ui_penunjuk.png)
     definedHotspots.forEach((hs) => {
       const targetNode = AppState.nodesData[hs.target];
       const pos = sphericalToCartesian(hs.yaw, hs.pitch !== undefined ? hs.pitch : -6, 4.4);
@@ -651,38 +652,34 @@
       wrapper.setAttribute('position', `${pos.x.toFixed(3)} ${pos.y.toFixed(3)} ${pos.z.toFixed(3)}`);
       wrapper.setAttribute('look-at-camera', '');
 
-      // Hitbox klik & gaze (kelas .clickable untuk raycaster)
-      const hitDisc = document.createElement('a-circle');
-      hitDisc.classList.add('clickable');
-      hitDisc.setAttribute('radius', '0.46');
-      hitDisc.setAttribute('material', 'color: #0D1015; opacity: 0.78; shader: flat; side: double');
-      hitDisc.setAttribute(
+      // Hitbox klik & gaze dengan gambar ui_penunjuk.png (kelas .clickable untuk raycaster)
+      const hitPlane = document.createElement('a-plane');
+      hitPlane.classList.add('clickable');
+      hitPlane.setAttribute('width', '0.92');
+      hitPlane.setAttribute('height', '0.92');
+      hitPlane.setAttribute(
+        'material',
+        'src: #ui-penunjuk-img; transparent: true; alphaTest: 0.01; shader: flat; side: double; opacity: 0.92'
+      );
+      hitPlane.setAttribute(
         'animation__pulse',
-        'property: scale; dir: alternate; dur: 1100; easing: easeInOutSine; loop: true; to: 1.09 1.09 1.09'
+        'property: scale; dir: alternate; dur: 1100; easing: easeInOutSine; loop: true; to: 1.08 1.08 1.08'
       );
 
-      // Cincin Emas Luar
-      const outerRing = document.createElement('a-ring');
-      outerRing.setAttribute('radius-inner', '0.43');
-      outerRing.setAttribute('radius-outer', '0.49');
-      outerRing.setAttribute('segments-theta', '48');
-      outerRing.setAttribute('position', '0 0 0.01');
-      outerRing.setAttribute('material', 'color: #D4AF37; shader: flat; side: double');
+      // Latar lingkaran gelap halus di belakang ikon agar kontras di area terang
+      const iconBackdrop = document.createElement('a-circle');
+      iconBackdrop.setAttribute('radius', '0.44');
+      iconBackdrop.setAttribute('position', '0 0 -0.01');
+      iconBackdrop.setAttribute('material', 'color: #0B0D10; opacity: 0.45; shader: flat; side: double');
+      hitPlane.appendChild(iconBackdrop);
 
-      // Ikon Panah 3D (Chevron Atas)
-      const arrowUp = document.createElement('a-triangle');
-      arrowUp.setAttribute('vertex-a', '0 0.22 0.02');
-      arrowUp.setAttribute('vertex-b', '-0.18 -0.06 0.02');
-      arrowUp.setAttribute('vertex-c', '0.18 -0.06 0.02');
-      arrowUp.setAttribute('material', 'color: #D4AF37; shader: flat; side: double');
-
-      // Badge Kode Node Tujuan
+      // Badge Kode Node Tujuan di bawah ikon
       const nodeCodeText = document.createElement('a-text');
       nodeCodeText.setAttribute('value', `NODE ${hs.target}`);
       nodeCodeText.setAttribute('align', 'center');
-      nodeCodeText.setAttribute('position', '0 -0.2 0.03');
+      nodeCodeText.setAttribute('position', '0 -0.60 0.02');
       nodeCodeText.setAttribute('width', '2.3');
-      nodeCodeText.setAttribute('color', '#F7F4EB');
+      nodeCodeText.setAttribute('color', '#FFFFFF');
       nodeCodeText.setAttribute('font', 'mozillavr');
 
       // Panel Label Melayang di Atas Hotspot
@@ -698,37 +695,35 @@
       labelText.setAttribute('align', 'center');
       labelText.setAttribute('position', '0 0 0.02');
       labelText.setAttribute('width', '2.15');
-      labelText.setAttribute('color', '#F3E5AB');
+      labelText.setAttribute('color', '#FFFFFF');
 
       labelBg.appendChild(labelText);
 
       // Interaksi Hover & Gaze
-      hitDisc.addEventListener('mouseenter', () => {
-        outerRing.setAttribute('material', 'color: #FFFFFF; shader: flat');
-        arrowUp.setAttribute('material', 'color: #FFF3B0; shader: flat');
+      hitPlane.addEventListener('mouseenter', () => {
+        hitPlane.setAttribute('material', 'opacity', 1);
+        iconBackdrop.setAttribute('material', 'opacity', 0.65);
         labelBg.setAttribute('scale', '1.08 1.08 1.08');
         playUiChime(640, 0.07);
       });
 
-      hitDisc.addEventListener('mouseleave', () => {
-        outerRing.setAttribute('material', 'color: #D4AF37; shader: flat');
-        arrowUp.setAttribute('material', 'color: #D4AF37; shader: flat');
+      hitPlane.addEventListener('mouseleave', () => {
+        hitPlane.setAttribute('material', 'opacity', 0.92);
+        iconBackdrop.setAttribute('material', 'opacity', 0.45);
         labelBg.setAttribute('scale', '1 1 1');
       });
 
-      hitDisc.addEventListener('click', () => {
+      hitPlane.addEventListener('click', () => {
         navigateToNode(hs.target);
       });
 
-      wrapper.appendChild(hitDisc);
-      wrapper.appendChild(outerRing);
-      wrapper.appendChild(arrowUp);
+      wrapper.appendChild(hitPlane);
       wrapper.appendChild(nodeCodeText);
       wrapper.appendChild(labelBg);
       DOM.hotspotsContainer.appendChild(wrapper);
     });
 
-    // 2. Buat Info Marker Artefak 3D (Jika ada di node ini)
+    // 2. Buat Info Marker Artefak 3D (menggunakan ui/ui_informasi.png)
     (node.infoMarkers || []).forEach((marker) => {
       const pos = sphericalToCartesian(marker.yaw || 0, marker.pitch || 2, 4.1);
 
@@ -736,28 +731,18 @@
       wrapper.setAttribute('position', `${pos.x.toFixed(3)} ${pos.y.toFixed(3)} ${pos.z.toFixed(3)}`);
       wrapper.setAttribute('look-at-camera', '');
 
-      const infoDisc = document.createElement('a-circle');
-      infoDisc.classList.add('clickable');
-      infoDisc.setAttribute('radius', '0.42');
-      infoDisc.setAttribute('material', 'color: #13293D; opacity: 0.9; shader: flat; side: double');
-      infoDisc.setAttribute(
+      const infoPlane = document.createElement('a-plane');
+      infoPlane.classList.add('clickable');
+      infoPlane.setAttribute('width', '0.86');
+      infoPlane.setAttribute('height', '0.86');
+      infoPlane.setAttribute(
+        'material',
+        'src: #ui-informasi-img; transparent: true; alphaTest: 0.05; shader: flat; side: double; opacity: 0.95'
+      );
+      infoPlane.setAttribute(
         'animation__float',
         'property: position; dir: alternate; dur: 1400; easing: easeInOutSine; loop: true; from: 0 -0.05 0; to: 0 0.07 0'
       );
-
-      const infoRing = document.createElement('a-ring');
-      infoRing.setAttribute('radius-inner', '0.39');
-      infoRing.setAttribute('radius-outer', '0.45');
-      infoRing.setAttribute('segments-theta', '48');
-      infoRing.setAttribute('position', '0 0 0.01');
-      infoRing.setAttribute('material', 'color: #D4AF37; shader: flat; side: double');
-
-      const infoIcon = document.createElement('a-text');
-      infoIcon.setAttribute('value', 'INFO\nSEJARAH');
-      infoIcon.setAttribute('align', 'center');
-      infoIcon.setAttribute('position', '0 0.01 0.02');
-      infoIcon.setAttribute('width', '2.1');
-      infoIcon.setAttribute('color', '#FFF3B0');
 
       const tagPlane = document.createElement('a-plane');
       tagPlane.setAttribute('position', '0 0.66 0');
@@ -770,26 +755,28 @@
       tagTitle.setAttribute('align', 'center');
       tagTitle.setAttribute('position', '0 0 0.02');
       tagTitle.setAttribute('width', '2.3');
-      tagTitle.setAttribute('color', '#D4AF37');
+      tagTitle.setAttribute('color', '#FFFFFF');
 
       tagPlane.appendChild(tagTitle);
 
-      infoDisc.addEventListener('mouseenter', () => {
-        infoRing.setAttribute('material', 'color: #7FD1FF; shader: flat');
+      infoPlane.addEventListener('mouseenter', () => {
+        infoPlane.setAttribute('scale', '1.12 1.12 1.12');
+        infoPlane.setAttribute('material', 'opacity', 1);
+        tagPlane.setAttribute('scale', '1.08 1.08 1.08');
         playUiChime(740, 0.08);
       });
 
-      infoDisc.addEventListener('mouseleave', () => {
-        infoRing.setAttribute('material', 'color: #D4AF37; shader: flat');
+      infoPlane.addEventListener('mouseleave', () => {
+        infoPlane.setAttribute('scale', '1 1 1');
+        infoPlane.setAttribute('material', 'opacity', 0.95);
+        tagPlane.setAttribute('scale', '1 1 1');
       });
 
-      infoDisc.addEventListener('click', () => {
+      infoPlane.addEventListener('click', () => {
         openArtifactModal(marker);
       });
 
-      infoDisc.appendChild(infoRing);
-      infoDisc.appendChild(infoIcon);
-      wrapper.appendChild(infoDisc);
+      wrapper.appendChild(infoPlane);
       wrapper.appendChild(tagPlane);
       DOM.infoMarkersContainer.appendChild(wrapper);
     });

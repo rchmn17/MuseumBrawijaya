@@ -1,16 +1,16 @@
 :root {
-  --gold-primary: #D4AF37;
-  --gold-light: #F3E5AB;
-  --gold-dark: #9A7B1C;
-  --gold-glow: rgba(212, 175, 55, 0.38);
+  --accent-primary: #FFFFFF;
+  --accent-light: #F4F6F8;
+  --accent-dark: #CBD2D9;
+  --accent-glow: rgba(255, 255, 255, 0.28);
   --bg-obsidian: #0B0D10;
   --bg-glass: rgba(14, 17, 22, 0.78);
   --bg-glass-heavy: rgba(12, 14, 18, 0.92);
-  --border-gold: rgba(212, 175, 55, 0.34);
-  --border-subtle: rgba(255, 255, 255, 0.1);
-  --text-primary: #F7F4EB;
-  --text-secondary: #C6C1B3;
-  --text-muted: #8E897C;
+  --border-accent: rgba(255, 255, 255, 0.26);
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --text-primary: #FFFFFF;
+  --text-secondary: #D0D4DC;
+  --text-muted: #8E95A2;
   --accent-emerald: #2ECC71;
   --accent-info: #4DA8DA;
   --font-serif: 'Cinzel', Georgia, serif;
@@ -46,7 +46,7 @@ html, body {
   background: var(--bg-glass);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--border-gold);
+  border: 1px solid var(--border-accent);
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
@@ -79,8 +79,8 @@ html, body {
   padding: 8px 18px;
   border-radius: 999px;
   background: var(--bg-glass-heavy);
-  border: 1px solid var(--border-gold);
-  color: var(--gold-light);
+  border: 1px solid var(--border-accent);
+  color: var(--accent-light);
   font-size: 0.85rem;
   font-weight: 500;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
@@ -89,8 +89,8 @@ html, body {
 .spinner {
   width: 15px;
   height: 15px;
-  border: 2px solid rgba(212, 175, 55, 0.25);
-  border-top-color: var(--gold-primary);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: var(--accent-primary);
   border-radius: 50%;
   animation: spin 0.75s linear infinite;
 }
@@ -123,15 +123,15 @@ html, body {
 }
 
 .btn-gold {
-  background: linear-gradient(135deg, #E3C152 0%, #D4AF37 55%, #AA861B 100%);
+  background: linear-gradient(135deg, #FFFFFF 0%, #F1F3F5 55%, #DCE0E5 100%);
   color: #0D0F12;
-  box-shadow: 0 4px 16px var(--gold-glow);
+  box-shadow: 0 4px 16px var(--accent-glow);
 }
 
 .btn-gold:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 22px rgba(212, 175, 55, 0.55);
-  filter: brightness(1.06);
+  box-shadow: 0 6px 22px rgba(255, 255, 255, 0.42);
+  filter: brightness(1.04);
 }
 
 .btn-gold:active {
@@ -139,14 +139,14 @@ html, body {
 }
 
 .btn-outline-gold {
-  background: rgba(212, 175, 55, 0.08);
-  color: var(--gold-light);
-  border: 1px solid var(--border-gold);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--accent-light);
+  border: 1px solid var(--border-accent);
 }
 
 .btn-outline-gold:hover {
-  background: rgba(212, 175, 55, 0.18);
-  border-color: var(--gold-primary);
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--accent-primary);
 }
 
 .icon-btn {
@@ -165,9 +165,9 @@ html, body {
 
 .icon-btn:hover,
 .icon-btn.active {
-  background: rgba(212, 175, 55, 0.18);
-  border-color: var(--gold-primary);
-  color: var(--gold-primary);
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
 }
 
 /* LANDING OVERLAY */
@@ -185,7 +185,7 @@ html, body {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.14) 0%, rgba(11, 13, 16, 0.86) 65%, #07080A 100%);
+    radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.1) 0%, rgba(11, 13, 16, 0.86) 65%, #07080A 100%);
   backdrop-filter: blur(8px);
 }
 
@@ -198,7 +198,7 @@ html, body {
   border-radius: 20px;
   text-align: center;
   background: linear-gradient(180deg, rgba(20, 23, 30, 0.92) 0%, rgba(11, 13, 17, 0.96) 100%);
-  border: 1px solid rgba(212, 175, 55, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.36);
 }
 
 .museum-badge {
@@ -207,9 +207,9 @@ html, body {
   gap: 8px;
   padding: 5px 14px;
   border-radius: 999px;
-  background: rgba(212, 175, 55, 0.12);
-  border: 1px solid rgba(212, 175, 55, 0.35);
-  color: var(--gold-primary);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: var(--accent-primary);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -220,8 +220,8 @@ html, body {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--gold-primary);
-  box-shadow: 0 0 8px var(--gold-primary);
+  background: var(--accent-primary);
+  box-shadow: 0 0 8px var(--accent-primary);
 }
 
 .landing-title {
@@ -238,7 +238,7 @@ html, body {
   font-family: var(--font-serif);
   font-size: 0.85rem;
   letter-spacing: 0.25em;
-  color: var(--gold-primary);
+  color: var(--accent-primary);
   margin-bottom: 18px;
 }
 
@@ -260,7 +260,7 @@ html, body {
   padding: 12px 10px;
   border-radius: var(--radius-md);
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(212, 175, 55, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -270,7 +270,7 @@ html, body {
   font-family: var(--font-serif);
   font-size: 1.15rem;
   font-weight: 700;
-  color: var(--gold-primary);
+  color: var(--accent-primary);
 }
 
 .highlight-label {
@@ -323,15 +323,15 @@ html, body {
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(212, 175, 55, 0.08));
-  border: 1px solid var(--gold-primary);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--accent-primary);
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-serif);
   font-weight: 800;
   font-size: 0.95rem;
-  color: var(--gold-primary);
+  color: var(--accent-primary);
   flex-shrink: 0;
 }
 
@@ -345,7 +345,7 @@ html, body {
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--gold-primary);
+  color: var(--accent-primary);
   font-weight: 700;
 }
 
@@ -395,9 +395,9 @@ html, body {
 }
 
 .mode-btn.active {
-  background: var(--gold-primary);
+  background: var(--accent-primary);
   color: #0D0F12;
-  box-shadow: 0 2px 8px var(--gold-glow);
+  box-shadow: 0 2px 8px var(--accent-glow);
 }
 
 /* GUIDED TOUR BAR */
@@ -426,7 +426,7 @@ html, body {
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: var(--gold-primary);
+  color: var(--accent-primary);
 }
 
 .guided-step {
@@ -458,7 +458,7 @@ html, body {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--gold-primary);
+  color: var(--accent-primary);
 }
 
 .dock-list {
@@ -475,7 +475,7 @@ html, body {
   padding: 6px 10px;
   border-radius: 7px;
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(212, 175, 55, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   color: var(--text-primary);
   font-family: var(--font-sans);
   font-size: 0.76rem;
@@ -484,14 +484,14 @@ html, body {
 }
 
 .dock-chip:hover {
-  background: rgba(212, 175, 55, 0.18);
-  border-color: var(--gold-primary);
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--accent-primary);
   transform: translateX(-2px);
 }
 
 .chip-node {
   font-weight: 700;
-  color: var(--gold-primary);
+  color: var(--accent-primary);
   font-size: 0.72rem;
 }
 
@@ -530,7 +530,7 @@ html, body {
   justify-content: space-between;
   padding: 10px 13px;
   background: rgba(0, 0, 0, 0.35);
-  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .minimap-title-wrap {
@@ -543,8 +543,8 @@ html, body {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--gold-primary);
-  box-shadow: 0 0 8px var(--gold-primary);
+  background: var(--accent-primary);
+  box-shadow: 0 0 8px var(--accent-primary);
 }
 
 .minimap-title {
@@ -563,9 +563,9 @@ html, body {
 .minimap-badge {
   padding: 2px 8px;
   border-radius: 999px;
-  background: rgba(212, 175, 55, 0.18);
-  border: 1px solid var(--border-gold);
-  color: var(--gold-light);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid var(--border-accent);
+  color: var(--accent-light);
   font-size: 0.7rem;
   font-weight: 700;
 }
@@ -582,7 +582,7 @@ html, body {
 }
 
 .minimap-collapse-btn:hover {
-  color: var(--gold-primary);
+  color: var(--accent-primary);
 }
 
 .minimap-body {
@@ -592,7 +592,7 @@ html, body {
 .minimap-svg-container {
   width: 100%;
   height: 215px;
-  background: radial-gradient(circle at center, rgba(212, 175, 55, 0.06) 0%, rgba(5, 7, 10, 0.65) 100%);
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.05) 0%, rgba(5, 7, 10, 0.65) 100%);
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: var(--radius-sm);
   padding: 4px;
@@ -606,7 +606,7 @@ html, body {
 
 .zone-box {
   fill: rgba(255, 255, 255, 0.02);
-  stroke: rgba(212, 175, 55, 0.12);
+  stroke: rgba(255, 255, 255, 0.1);
   stroke-width: 0.5;
   stroke-dasharray: 2 1.5;
 }
@@ -619,7 +619,7 @@ html, body {
 }
 
 .map-edge.active-edge {
-  stroke: var(--gold-primary);
+  stroke: var(--accent-primary);
   stroke-width: 1.85;
 }
 
@@ -635,7 +635,7 @@ html, body {
 }
 
 .map-node-group:hover .map-node-circle {
-  fill: var(--gold-light);
+  fill: var(--accent-light);
   stroke: #FFFFFF;
   r: 3.1;
 }
@@ -653,14 +653,14 @@ html, body {
 }
 
 .map-node-circle.is-active {
-  fill: var(--gold-primary);
+  fill: var(--accent-primary);
   stroke: #FFFFFF;
   stroke-width: 1.3;
 }
 
 .map-node-pulse {
   fill: none;
-  stroke: var(--gold-primary);
+  stroke: var(--accent-primary);
   stroke-width: 1;
   opacity: 0.85;
   animation: mapPulse 1.6s ease-out infinite;
@@ -687,7 +687,7 @@ html, body {
 }
 
 .map-node-label.active-label {
-  fill: var(--gold-light);
+  fill: var(--accent-light);
   font-size: 3.6px;
 }
 
@@ -715,8 +715,8 @@ html, body {
 }
 
 .dot-active {
-  background: var(--gold-primary);
-  box-shadow: 0 0 6px var(--gold-primary);
+  background: var(--accent-primary);
+  box-shadow: 0 0 6px var(--accent-primary);
 }
 
 .dot-neighbor {
@@ -761,7 +761,7 @@ html, body {
   padding: 28px 28px 24px;
   border-radius: 18px;
   background: linear-gradient(180deg, rgba(20, 24, 31, 0.96) 0%, rgba(12, 14, 19, 0.98) 100%);
-  border: 1px solid rgba(212, 175, 55, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.36);
 }
 
 .modal-close-btn {
@@ -782,9 +782,9 @@ html, body {
 }
 
 .modal-close-btn:hover {
-  background: rgba(212, 175, 55, 0.2);
-  border-color: var(--gold-primary);
-  color: var(--gold-primary);
+  background: rgba(255, 255, 255, 0.18);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
 }
 
 .modal-tag-row {
@@ -797,8 +797,8 @@ html, body {
 .modal-tag {
   padding: 4px 11px;
   border-radius: 999px;
-  background: rgba(212, 175, 55, 0.16);
-  color: var(--gold-primary);
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--accent-primary);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -806,8 +806,8 @@ html, body {
 
 .modal-tag-outline {
   background: transparent;
-  border: 1px solid var(--border-gold);
-  color: var(--gold-light);
+  border: 1px solid var(--border-accent);
+  color: var(--accent-light);
 }
 
 .modal-title {
@@ -821,13 +821,13 @@ html, body {
 
 .modal-subtitle {
   font-size: 0.86rem;
-  color: var(--gold-light);
+  color: var(--accent-light);
   margin-bottom: 14px;
 }
 
 .modal-divider {
   height: 1px;
-  background: linear-gradient(90deg, var(--border-gold), transparent);
+  background: linear-gradient(90deg, var(--border-accent), transparent);
   margin-bottom: 14px;
 }
 
@@ -842,8 +842,8 @@ html, body {
 .audio-guide-box {
   padding: 14px 16px;
   border-radius: var(--radius-md);
-  background: rgba(212, 175, 55, 0.07);
-  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .audio-guide-header {
@@ -853,7 +853,7 @@ html, body {
   margin-bottom: 12px;
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--gold-light);
+  color: var(--accent-light);
 }
 
 .audio-guide-label {
@@ -872,7 +872,7 @@ html, body {
 .audio-wave span {
   width: 3px;
   height: 5px;
-  background: var(--gold-primary);
+  background: var(--accent-primary);
   border-radius: 2px;
   transition: height 0.2s ease;
 }
@@ -928,7 +928,7 @@ html, body {
 .guide-item h4 {
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--gold-light);
+  color: var(--accent-light);
   margin-bottom: 3px;
 }
 
@@ -961,7 +961,7 @@ html, body {
   justify-content: space-between;
   padding: 12px 15px;
   background: rgba(0, 0, 0, 0.42);
-  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 .settings-title-wrap {
@@ -990,7 +990,7 @@ html, body {
 }
 
 .settings-close-btn:hover {
-  color: var(--gold-primary);
+  color: var(--accent-primary);
   background: rgba(255, 255, 255, 0.06);
 }
 
@@ -1009,7 +1009,7 @@ html, body {
   padding: 10px 12px;
   border-radius: var(--radius-md);
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(212, 175, 55, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .toggle-info {
@@ -1021,7 +1021,7 @@ html, body {
 .toggle-title {
   font-size: 0.82rem;
   font-weight: 700;
-  color: var(--gold-light);
+  color: var(--accent-light);
 }
 
 .toggle-desc {
@@ -1068,14 +1068,14 @@ html, body {
 }
 
 .switch input:checked + .slider-toggle {
-  background-color: rgba(212, 175, 55, 0.28);
-  border-color: var(--gold-primary);
+  background-color: rgba(255, 255, 255, 0.24);
+  border-color: var(--accent-primary);
 }
 
 .switch input:checked + .slider-toggle::before {
   transform: translateX(20px);
-  background-color: var(--gold-primary);
-  box-shadow: 0 0 8px var(--gold-primary);
+  background-color: var(--accent-primary);
+  box-shadow: 0 0 8px var(--accent-primary);
 }
 
 .calibration-controls {
@@ -1096,14 +1096,14 @@ html, body {
   gap: 8px;
   padding: 7px 11px;
   border-radius: var(--radius-sm);
-  background: rgba(212, 175, 55, 0.1);
-  border: 1px solid rgba(212, 175, 55, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   font-size: 0.76rem;
   color: var(--text-secondary);
 }
 
 .calib-node-banner strong {
-  color: var(--gold-primary);
+  color: var(--accent-primary);
   font-weight: 700;
 }
 
@@ -1137,7 +1137,7 @@ html, body {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  color: var(--gold-light);
+  color: var(--accent-light);
   font-weight: 700;
 }
 
@@ -1146,8 +1146,8 @@ html, body {
   padding: 3px 6px;
   border-radius: 6px;
   background: rgba(0, 0, 0, 0.45);
-  border: 1px solid var(--border-gold);
-  color: var(--gold-light);
+  border: 1px solid var(--border-accent);
+  color: var(--accent-light);
   font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 700;
@@ -1156,7 +1156,7 @@ html, body {
 
 .calib-num-input:focus {
   outline: none;
-  border-color: var(--gold-primary);
+  border-color: var(--accent-primary);
 }
 
 .calib-range {
@@ -1175,17 +1175,17 @@ html, body {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: var(--gold-primary);
+  background: var(--accent-primary);
   border: 2px solid #FFFFFF;
   cursor: pointer;
-  box-shadow: 0 0 8px var(--gold-glow);
+  box-shadow: 0 0 8px var(--accent-glow);
 }
 
 .calib-range::-moz-range-thumb {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: var(--gold-primary);
+  background: var(--accent-primary);
   border: 2px solid #FFFFFF;
   cursor: pointer;
 }
@@ -1215,7 +1215,7 @@ html, body {
 .calib-link-btn {
   background: transparent;
   border: none;
-  color: var(--gold-light);
+  color: var(--accent-light);
   font-family: var(--font-sans);
   font-size: 0.73rem;
   font-weight: 600;
@@ -1226,8 +1226,8 @@ html, body {
 }
 
 .calib-link-btn:hover {
-  color: var(--gold-primary);
-  background: rgba(212, 175, 55, 0.14);
+  color: var(--accent-primary);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 /* RESPONSIVE BREAKPOINTS */

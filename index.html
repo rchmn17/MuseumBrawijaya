@@ -14,7 +14,7 @@
     rel="stylesheet" />
   <!-- A-Frame 1.6.0 via CDN -->
   <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 
 <body>
@@ -215,7 +215,7 @@
   <aside id="settings-panel" class="settings-panel glass-panel hidden" aria-label="Setelan Kalibrasi Rotasi 360">
     <div class="settings-header">
       <div class="settings-title-wrap">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2.2">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2">
           <circle cx="12" cy="12" r="3"></circle>
           <path
             d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z">
@@ -460,7 +460,7 @@
           <div>
             <h4>Desktop (Mouse &amp; Scroll)</h4>
             <p>Klik &amp; geser (drag) untuk melihat sekeliling 360°. Gunakan <strong>Scroll Wheel</strong> untuk
-              memperbesar/memperkecil sudut pandang (Zoom FOV). Klik panah emas untuk berpindah titik.</p>
+              memperbesar/memperkecil sudut pandang (Zoom FOV). Klik penunjuk arah untuk berpindah titik.</p>
           </div>
         </div>
         <div class="guide-item">
@@ -476,7 +476,7 @@
           <div>
             <h4>Mode VR (Gaze Cursor 1.5 Detik)</h4>
             <p>Saat di Mode VR, arahkan lingkaran bidik tengah (reticle) menatap panah hotspot atau ikon info selama
-              <strong>1,5 detik</strong> hingga cincin emas penuh untuk memilih otomatis. Zoom FOV otomatis dikunci agar
+              <strong>1,5 detik</strong> hingga cincin putih penuh untuk memilih otomatis. Zoom FOV otomatis dikunci agar
               bebas <em>motion sickness</em>.
             </p>
           </div>
@@ -502,6 +502,11 @@
   <a-scene id="vr-scene" loading-screen="enabled: false"
     renderer="antialias: true; colorManagement: true; highRefreshRate: true" vr-mode-ui="enabled: true"
     xr-mode-ui="enabled: true">
+    <a-assets>
+      <img id="ui-penunjuk-img" src="ui/ui_penunjuk.png" crossorigin="anonymous" />
+      <img id="ui-informasi-img" src="ui/ui_informasi.png" crossorigin="anonymous" />
+    </a-assets>
+
     <!-- PANORAMA 360 SKY -->
     <a-sky id="panorama-sky" radius="500" segments-width="64" segments-height="64" rotation="0 0 0"
       material="shader: flat; side: back; npot: true"></a-sky>
@@ -518,9 +523,9 @@
         <!-- GAZE CURSOR RETICLE (Untuk Mode VR & Bantuan Bidik Tengah, Fuse 1500ms) -->
         <a-entity id="gaze-reticle" cursor="fuse: true; fuseTimeout: 1500" raycaster="objects: .clickable; far: 30"
           position="0 0 -1.2" geometry="primitive: ring; radiusInner: 0.018; radiusOuter: 0.028; segmentsTheta: 48"
-          material="color: #D4AF37; shader: flat; opacity: 0.9"
+          material="color: #FFFFFF; shader: flat; opacity: 0.9"
           animation__fusing="property: scale; startEvents: fusing; easing: easeInOutQuad; dir: normal; dur: 1500; from: 1 1 1; to: 0.25 0.25 0.25"
-          animation__fusingcolor="property: material.color; startEvents: fusing; dur: 1500; from: #D4AF37; to: #FFF3B0"
+          animation__fusingcolor="property: material.color; startEvents: fusing; dur: 1500; from: #CBD2D9; to: #FFFFFF"
           animation__click="property: scale; startEvents: click; easing: easeOutBack; dur: 220; from: 0.25 0.25 0.25; to: 1 1 1"
           animation__leave="property: scale; startEvents: mouseleave; easing: easeOutQuad; dur: 200; to: 1 1 1">
           <!-- Titik tengah reticle -->
@@ -531,7 +536,7 @@
     </a-entity>
   </a-scene>
 
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 
 </html>
