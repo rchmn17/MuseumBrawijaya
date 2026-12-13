@@ -50,6 +50,32 @@ html, body {
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
+/* FLOATING HUD UI: 50% TRANSPARENCY BY DEFAULT, 100% ON HOVER/FOCUS */
+.hud-brand,
+.hud-controls,
+.guided-bar,
+.artifact-dock,
+.minimap-panel,
+.settings-panel {
+  opacity: 0.5;
+  transition: opacity 0.24s ease;
+}
+
+.hud-brand:hover,
+.hud-brand:focus-within,
+.hud-controls:hover,
+.hud-controls:focus-within,
+.guided-bar:hover,
+.guided-bar:focus-within,
+.artifact-dock:hover,
+.artifact-dock:focus-within,
+.minimap-panel:hover,
+.minimap-panel:focus-within,
+.settings-panel:hover,
+.settings-panel:focus-within {
+  opacity: 1;
+}
+
 /* FADE-TO-BLACK TRANSITION OVERLAY (350ms) */
 .fade-overlay {
   position: fixed;
@@ -509,7 +535,7 @@ html, body {
   width: 280px;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  transition: width 0.25s ease, height 0.25s ease;
+  transition: width 0.25s ease, height 0.25s ease, opacity 0.24s ease;
 }
 
 .minimap-panel.collapsed {
