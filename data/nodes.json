@@ -172,14 +172,28 @@
                     "scale": 1.15
                 }
             ],
-            "infoMarkers": []
+            "infoMarkers": [
+                {
+                    "id": "info-zwlbti8",
+                    "title": "Jenderal Besar TNI Soedirman",
+                    "subtitle": "Panglima Besar Pertama Tentara Nasional Indonesia",
+                    "description": "Patung dada (buste) Pahlawan Nasional Jenderal Besar Soedirman (1916–1950) yang berdiri di bagian depan gedung utama museum. Sosok pemimpin perang gerilya pada masa Revolusi Nasional ini menjadi simbol keteladanan, semangat pantang menyerah, dan jiwa juang yang mendasari nilai-nilai keprajuritan TNI.",
+                    "year": "1916–1950",
+                    "location": "Pintu Masuk Utama Gedung Museum Brawijaya, Malang",
+                    "yaw": 271,
+                    "pitch": 9,
+                    "distance": 6.3,
+                    "scale": 1,
+                    "images": []
+                }
+            ]
         },
         "4": {
             "id": "4",
             "title": "Jalur Masuk Timur",
             "zone": "Teras Depan",
             "image": "image360/4.JPG",
-            "defaultRotation": "0 87 0",
+            "defaultRotation": "0 87 3",
             "map": {
                 "x": 51,
                 "y": 85
@@ -208,7 +222,21 @@
                     "scale": 1.05
                 }
             ],
-            "infoMarkers": []
+            "infoMarkers": [
+                {
+                    "id": "info-uo5f7c6",
+                    "title": "Tank Amfibi LVT-4 \"Buffalo\"",
+                    "subtitle": "Kendaraan Tempur Rampasan Perang Kemerdekaan",
+                    "description": "Tank amfibi buatan Amerika Serikat yang digunakan militer Belanda (KNIL) pada masa Agresi Militer untuk mengangkut pasukan dari laut ke darat. Kendaraan ini berhasil dilumpuhkan dan direbut oleh pejuang Divisi Brawijaya di wilayah Malang, dan kini menjadi monumen saksi sejarah perjuangan mempertahankan kemerdekaan.",
+                    "year": "1943 (Pembuatan) / 1947–1949 (Digunakan di Indonesia)",
+                    "location": "Halaman Depan Museum Brawijaya, Malang",
+                    "yaw": 15,
+                    "pitch": 1,
+                    "distance": 6.8,
+                    "scale": 0.9,
+                    "images": []
+                }
+            ]
         },
         "5": {
             "id": "5",
@@ -292,7 +320,34 @@
                     "distance": 3.4
                 }
             ],
-            "infoMarkers": []
+            "infoMarkers": [
+                {
+                    "id": "info-t5zf1n4",
+                    "title": "Mobil Kepresidenan DeSoto Tahun 1942",
+                    "subtitle": "Kendaraan Dinas Presiden Pertama Republik Indonesia",
+                    "description": "Sedan hitam buatan Amerika Serikat yang digunakan oleh Presiden Ir. Soekarno saat melaksanakan kunjungan kerja dan kenegaraan di wilayah Jawa Timur, khususnya Malang dan sekitarnya pada awal masa kemerdekaan. Mobil bersejarah ini kemudian dihibahkan untuk menjadi koleksi permanen Museum Brawijaya.",
+                    "year": "1942 (Pembuatan) / 1945–1949 (Masa Penggunaan)",
+                    "location": "Ruang Koleksi / Halaman Dalam Museum Brawijaya, Malang",
+                    "yaw": 19,
+                    "pitch": -8,
+                    "distance": 5.3,
+                    "scale": 1,
+                    "images": []
+                },
+                {
+                    "id": "info-d6ixzhv",
+                    "title": "Patung Raden Wijaya",
+                    "subtitle": "Pendiri dan Raja Pertama Kerajaan Majapahit",
+                    "description": "Replika patung Raden Wijaya (bergelar Kertarajasa Jayawardhana), pendiri Kerajaan Majapahit pada abad ke-13. Nama \"Brawijaya\" yang menjadi identitas Kodam V/Brawijaya dan museum ini berasal dari gelar kebesaran para raja Majapahit, melambangkan semangat persatuan, keberanian, dan kejayaan Nusantara.",
+                    "year": "1293–1309 M (Masa Pemerintahan Tokoh)",
+                    "location": "Lobi Utama / Ruang Koleksi Museum Brawijaya, Malang",
+                    "yaw": 75,
+                    "pitch": -12,
+                    "distance": 4.6,
+                    "scale": 1,
+                    "images": []
+                }
+            ]
         },
         "7": {
             "id": "7",
@@ -414,7 +469,21 @@
                     "arrowRotation": -9
                 }
             ],
-            "infoMarkers": []
+            "infoMarkers": [
+                {
+                    "id": "info-i09okkw",
+                    "title": "Infografis Sejarah Indonesia & Rupiah",
+                    "subtitle": "Lini Masa Evolusi Mata Uang di Nusantara",
+                    "description": "Papan informasi dari Bank Indonesia (KPw BI Malang) yang merangkum perjalanan sejarah alat pembayaran di Indonesia, mulai dari koin masa kerajaan Nusantara (abad 7–17 M), uang masa penjajahan Belanda dan Jepang, penerbitan Oeang Republik Indonesia (ORI) pasca-kemerdekaan, hingga hadirnya Rupiah sebagai simbol kedaulatan bangsa.",
+                    "year": "Abad ke-7 M – Era Modern",
+                    "location": "Ruang Koleksi Museum Brawijaya, Malang",
+                    "yaw": 360,
+                    "pitch": 27,
+                    "distance": 4.1,
+                    "scale": 1,
+                    "images": []
+                }
+            ]
         },
         "10": {
             "id": "10",
@@ -444,7 +513,21 @@
                     "label": "Simpang Sayap Timur (11)"
                 }
             ],
-            "infoMarkers": []
+            "infoMarkers": [
+                {
+                    "id": "info-42o5mzj",
+                    "title": "Koleksi Seragam, Topi & Helm Militer Bersejarah",
+                    "subtitle": "Perlengkapan Dinas & Perjuangan Prajurit",
+                    "description": "Etalase berisi koleksi seragam dinas, topi lapangan, dan helm baja yang digunakan pada masa perjuangan kemerdekaan hingga perkembangan TNI. Setiap seragam dan atribut mencerminkan identitas kesatuan, tingkat kepangkatan, serta keterbatasan perlengkapan yang tetap digunakan dengan penuh dedikasi oleh para prajurit.",
+                    "year": "Era Perjuangan Kemerdekaan – Perkembangan TNI",
+                    "location": "Ruang Koleksi Museum Brawijaya, Malang",
+                    "yaw": 216,
+                    "pitch": -1,
+                    "distance": 4.1,
+                    "scale": 1,
+                    "images": []
+                }
+            ]
         },
         "11": {
             "id": "11",
@@ -487,7 +570,34 @@
                     "arrowRotation": 20
                 }
             ],
-            "infoMarkers": []
+            "infoMarkers": [
+                {
+                    "id": "info-77nq4q1",
+                    "title": "Koleksi Senjata & Perlengkapan Militer Bersejarah",
+                    "subtitle": "Berbagai Senjata Rampasan & Operasional TNI",
+                    "description": "Meja display yang memamerkan beragam jenis senjata dan perlengkapan militer dari masa perjuangan kemerdekaan hingga operasi militer TNI, lengkap dengan label identifikasi pada bagian depannya. Koleksi ini merekam perkembangan persenjataan serta upaya para pejuang dan prajurit dalam mempertahankan kedaulatan bangsa.",
+                    "year": "1945–1970-an (Masa Perjuangan & Operasi Militer)",
+                    "location": "Ruang Koleksi I Museum Brawijaya, Malang",
+                    "yaw": 70,
+                    "pitch": -21,
+                    "distance": 4.1,
+                    "scale": 1,
+                    "images": []
+                },
+                {
+                    "id": "info-kko1g1y",
+                    "title": "Koleksi Mortir & Amunisi Bantuan Tempur",
+                    "subtitle": "Perlengkapan Tembakan Tidak Langsung & Logistik",
+                    "description": "Display yang menampilkan pelontar mortir bertumpu tripod, selongsong atau proyektil amunisi berukuran besar, serta perlengkapan pendukung tembakan infanteri. Senjata bantuan tempur jenis ini digunakan untuk memberikan dukungan tembakan jarak jauh maupun pertahanan posisi dalam operasi militer.",
+                    "year": "1945–1970-an (Masa Perjuangan & Operasi Militer)",
+                    "location": "Ruang Koleksi I Museum Brawijaya, Malang",
+                    "yaw": 121,
+                    "pitch": -23,
+                    "distance": 6.8,
+                    "scale": 1,
+                    "images": []
+                }
+            ]
         },
         "12": {
             "id": "12",
@@ -517,7 +627,21 @@
                     "label": "Galeri Tenggara 2 (13)"
                 }
             ],
-            "infoMarkers": []
+            "infoMarkers": [
+                {
+                    "id": "info-pkgmsex",
+                    "title": "Vitrin Koleksi \"Nyala Gunungsari\"",
+                    "subtitle": "Dokumen, Foto & Perlengkapan Perjuangan",
+                    "description": "Etalase koleksi yang menampilkan puisi perjuangan \"Nyala Gunungsari\", arsip foto dokumentasi, kliping berita, peta, serta perlengkapan dan senjata yang berkaitan dengan kisah perjuangan serta penemuan kerangka pejuang di kawasan Gunungsari. Koleksi ini merekam jejak pengorbanan dan semangat juang para pahlawan dalam mempertahankan kemerdekaan",
+                    "year": "Masa Perjuangan Kemerdekaan",
+                    "location": "Ruang Koleksi Museum Brawijaya, Malang",
+                    "yaw": 111,
+                    "pitch": -12.4,
+                    "distance": 4.1,
+                    "scale": 1,
+                    "images": []
+                }
+            ]
         },
         "13": {
             "id": "13",
@@ -552,7 +676,34 @@
                     "arrowRotation": 0
                 }
             ],
-            "infoMarkers": []
+            "infoMarkers": [
+                {
+                    "id": "info-4vokkz8",
+                    "title": "Mortir Infanteri & Senapan Mesin Berat (Vickers/Maxim)",
+                    "subtitle": "Persenjataan Bantuan Tempur & Pertahanan Statis",
+                    "description": "Kumpulan senjata bantuan tempur yang terdiri dari pelontar mortir kaliber 81 mm (kanan) untuk tembakan melengkung ke arah pertahanan musuh, serta senapan mesin berat berpendingin air (tengah) dengan tripod untuk tembakan rentetan terus-menerus. Senjata rampasan perang ini digunakan oleh pejuang TNI dalam mempertahankan wilayah pada masa Revolusi Kemerdekaan.",
+                    "year": "1945–1949 (Masa Perang Kemerdekaan)",
+                    "location": "Ruang Koleksi I Museum Brawijaya, Malang",
+                    "yaw": 341,
+                    "pitch": -14,
+                    "distance": 4.1,
+                    "scale": 1,
+                    "images": []
+                },
+                {
+                    "id": "info-7zp1s7e",
+                    "title": "Koleksi Senapan Mesin Berat (Water-Cooled & Air-Cooled)",
+                    "subtitle": "Persenjataan Otomatis Rampasan Perang",
+                    "description": "Deretan senapan mesin berat era Perang Dunia II yang digunakan pada masa perjuangan kemerdekaan, mencakup tipe berpendingin air dengan selubung laras silinder besar (kiri dan kanan) serta tipe berpendingin udara bersirip seperti Browning M1919/Type 92 (tengah). Senjata-senjata ini berperan vital sebagai penahan serangan pasukan lawan di garis depan.",
+                    "year": "1945–1949 (Masa Perang Kemerdekaan)",
+                    "location": "Ruang Koleksi I Museum Brawijaya, Malang",
+                    "yaw": 49,
+                    "pitch": -11.3,
+                    "distance": 4.1,
+                    "scale": 1,
+                    "images": []
+                }
+            ]
         },
         "14": {
             "id": "14",
@@ -584,7 +735,21 @@
                     "label": "Area Gerbong Maut (8)"
                 }
             ],
-            "infoMarkers": []
+            "infoMarkers": [
+                {
+                    "id": "info-n1wmoro",
+                    "title": "Senapan Tanpa Tolak Balik (STB) M40 Kaliber 106 mm",
+                    "subtitle": "Senjata Anti-Tank & Bantuan Tembakan Infanteri",
+                    "description": "Meriam ringan portabel buatan Amerika Serikat yang dilengkapi laras pembidik (spotting rifle) di bagian atas untuk memastikan akurasi sebelum menembak. Dirancang tanpa hentakan ke belakang dengan membuang gas ledakan dari bagian belakang laras, senjata penghancur kendaraan lapis baja dan bunker ini diandalkan satuan TNI pada berbagai operasi militer.",
+                    "year": "Era Operasi Militer (1950-an – 1970-an)",
+                    "location": "Ruang Koleksi I Museum Brawijaya, Malang",
+                    "yaw": 22,
+                    "pitch": -25.9,
+                    "distance": 4.1,
+                    "scale": 1,
+                    "images": []
+                }
+            ]
         },
         "15": {
             "id": "15",
@@ -675,7 +840,21 @@
                     "arrowRotation": -20
                 }
             ],
-            "infoMarkers": []
+            "infoMarkers": [
+                {
+                    "id": "info-xbvoizw",
+                    "title": "Koleksi Alat Medis & Kesehatan Militer Bersejarah",
+                    "subtitle": "Perlengkapan Perawatan & Pertolongan Pertama Pejuang",
+                    "description": "Etalase kaca yang menyimpan peralatan medis dan kesehatan lapangan tempo dulu, seperti kotak/wadah perlengkapan perawatan, botol/botol kecil obat atau larutan, serta lampu/perlengkapan pendukung medis. Peralatan ini mencerminkan peran penting layanan kesehatan militer dalam merawat prajurit yang terluka selama masa perjuangan.",
+                    "year": "Era Perjuangan Kemerdekaan",
+                    "location": "Ruang Koleksi Museum Brawijaya, Malang",
+                    "yaw": 177,
+                    "pitch": -30,
+                    "distance": 4.1,
+                    "scale": 1,
+                    "images": []
+                }
+            ]
         },
         "17": {
             "id": "17",
@@ -705,7 +884,21 @@
                     "label": "Simpang Taman Tengah (18)"
                 }
             ],
-            "infoMarkers": []
+            "infoMarkers": [
+                {
+                    "id": "info-2ct03vt",
+                    "title": "Sejarah Pahlawan pada Uang Rupiah",
+                    "subtitle": "Profil Tokoh Bangsa & Arsip Uang/Dokumen Lawas",
+                    "description": "Panel informasi dari Bank Indonesia (KPw BI Malang) yang mengulas profil para pahlawan nasional pada pecahan uang Rupiah—seperti Ir. Soekarno, Drs. Mohammad Hatta, Mr. Alexander Andries Maramis, Dr. G.S.S.J. Ratulangi, Frans Kaisiepo, Dr. K.H. Idham Chalid, Mohammad Hoesni Thamrin, dan Cut Nyak Meutia—dipadukan dengan etalase koleksi uang/dokumen bersejarah di bawahnya sebagai pengingat jasa perjuangan dan kedaulatan bangsa.",
+                    "year": "Masa Perjuangan Kemerdekaan – Era Modern",
+                    "location": "Ruang Koleksi Museum Brawijaya, Malang",
+                    "yaw": 175,
+                    "pitch": -34,
+                    "distance": 4.1,
+                    "scale": 1,
+                    "images": []
+                }
+            ]
         },
         "18": {
             "id": "18",
@@ -742,7 +935,21 @@
                     "label": "Anjungan Koleksi Tengah (19)"
                 }
             ],
-            "infoMarkers": []
+            "infoMarkers": [
+                {
+                    "id": "info-evvrr7j",
+                    "title": "Koleksi Kliping Koran & Arsip Pers Bersejarah",
+                    "subtitle": "Dokumentasi Media Massa Masa Perjuangan & Orde Lama",
+                    "description": "Kumpulan guntingan surat kabar dan dokumen pers lawas yang merekam berbagai peristiwa bersejarah, dinamika perjuangan mempertahankan kemerdekaan, serta aktivitas kemasyarakatan pada masa awal Republik Indonesia. Arsip media cetak ini menjadi bukti autentik perjalanan sejarah yang diberitakan langsung pada zamannya.",
+                    "year": "1945–1960-an (Era Kemerdekaan & Orde Lama)",
+                    "location": "Ruang Koleksi Museum Brawijaya, Malang",
+                    "yaw": 348,
+                    "pitch": 0.5,
+                    "distance": 4.1,
+                    "scale": 1,
+                    "images": []
+                }
+            ]
         },
         "19": {
             "id": "19",
@@ -765,14 +972,28 @@
                     "label": "Kembali ke Simpang Taman Tengah (18)"
                 }
             ],
-            "infoMarkers": []
+            "infoMarkers": [
+                {
+                    "id": "info-2m9o1lb",
+                    "title": "Sudut Perjuangan & Rute Gerilya Jenderal Besar Soedirman",
+                    "subtitle": "Perabotan Bersejarah, Amanat & Peta Rute Gerilya",
+                    "description": "Ruang koleksi yang menampilkan meja dan kursi kayu antik bernomor inventaris 237 dan 238, dipan kayu, patung dada kecil, lima papan kutipan amanat perjuangan, serta Peta Situasi Route Gerilya Panglima Besar Jenderal Soedirman. Seluruh koleksi ini merekam jejak kepemimpinan dan strategi perang gerilya dalam mempertahankan kemerdekaan Indonesia.",
+                    "year": "1948–1949 (Masa Perang Gerilya)",
+                    "location": "Ruang Koleksi Museum Brawijaya, Malang",
+                    "yaw": 248,
+                    "pitch": 1,
+                    "distance": 5.6,
+                    "scale": 1,
+                    "images": []
+                }
+            ]
         },
         "21": {
             "id": "21",
             "title": "Galeri Timur Laut 1",
             "zone": "Galeri Timur Laut",
             "image": "image360/21.JPG",
-            "defaultRotation": "0 -180 0",
+            "defaultRotation": "2 -180 0",
             "map": {
                 "x": 87,
                 "y": 31
@@ -795,7 +1016,21 @@
                     "label": "Galeri Timur Laut 2 (22)"
                 }
             ],
-            "infoMarkers": []
+            "infoMarkers": [
+                {
+                    "id": "info-4vmurf1",
+                    "title": "Koleksi Foto & Dokumentasi Sejarah Perjuangan",
+                    "subtitle": "Arsip Visual Peristiwa & Tokoh Masa Kemerdekaan",
+                    "description": "Lemari pajang berkaca yang menampilkan jajaran foto dokumentasi hitam putih bersejarah beserta keterangan singkat di bawah setiap gambar. Arsip visual ini merekam berbagai momen, tokoh, dan dinamika perjuangan bangsa yang menjadi bagian penting dari sejarah militer dan kemerdekaan Indonesia",
+                    "year": "1945–1960-an (Era Kemerdekaan & Perkembangan TNI)",
+                    "location": "Ruang Koleksi Museum Brawijaya, Malang",
+                    "yaw": 75.5,
+                    "pitch": -12.8,
+                    "distance": 4.1,
+                    "scale": 1,
+                    "images": []
+                }
+            ]
         },
         "22": {
             "id": "22",
