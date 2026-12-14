@@ -14,7 +14,7 @@
     rel="stylesheet" />
   <!-- A-Frame 1.6.0 via CDN -->
   <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 
 <body>
@@ -139,17 +139,6 @@
         </svg>
       </button>
 
-      <button id="btn-open-settings" class="btn btn-outline-gold btn-sm" type="button"
-        title="Setelan &amp; Kalibrasi Rotasi 360°">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path
-            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
-          </path>
-        </svg>
-        <span>Setelan</span>
-      </button>
-
       <button id="btn-enter-vr" class="btn btn-gold btn-sm" type="button" title="Masuk ke Mode WebVR / Cardboard">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <rect x="2" y="6" width="20" height="12" rx="3"></rect>
@@ -211,127 +200,6 @@
     </div>
   </aside>
 
-  <!-- PANEL SETELAN & KALIBRASI ROTASI 360 REAL-TIME -->
-  <aside id="settings-panel" class="settings-panel glass-panel hidden" aria-label="Setelan Kalibrasi Rotasi 360">
-    <div class="settings-header">
-      <div class="settings-title-wrap">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path
-            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z">
-          </path>
-        </svg>
-        <span class="settings-title">Setelan &amp; Kalibrasi 360°</span>
-      </div>
-      <button id="btn-close-settings" class="settings-close-btn" type="button" title="Tutup Setelan">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
-    </div>
-
-    <div class="settings-body">
-      <!-- Toggle Aktifkan Mode Kalibrasi Real-Time -->
-      <div class="settings-toggle-row">
-        <div class="toggle-info">
-          <span class="toggle-title">Mode Kalibrasi Real-Time</span>
-          <span class="toggle-desc">Sesuaikan orientasi panorama tiap node secara langsung</span>
-        </div>
-        <label class="switch">
-          <input type="checkbox" id="chk-enable-calibration" />
-          <span class="slider-toggle"></span>
-        </label>
-      </div>
-
-      <!-- Kontrol Kalibrasi (Aktif saat toggle dinyalakan) -->
-      <div id="calibration-controls" class="calibration-controls disabled-panel">
-        <div class="calib-node-banner">
-          <span>Node Aktif:</span>
-          <strong id="calib-node-id">Node 1</strong>
-          <span id="calib-saved-badge" class="calib-saved-badge hidden">Tersimpan</span>
-        </div>
-
-        <!-- Slider Yaw (Rotasi Y Horizontal - 0 s/d 360) -->
-        <div class="calib-control-group">
-          <div class="calib-label-row">
-            <label for="slider-rot-y">Arah Horizontal (Yaw / Y)</label>
-            <div class="calib-num-wrap">
-              <input type="number" id="num-rot-y" class="calib-num-input" min="-360" max="360" step="1" value="0" />
-              <span>°</span>
-            </div>
-          </div>
-          <input type="range" id="slider-rot-y" class="calib-range" min="-180" max="180" step="1" value="0" />
-        </div>
-
-        <!-- Slider Pitch (Rotasi X Vertikal - -90 s/d 90) -->
-        <div class="calib-control-group">
-          <div class="calib-label-row">
-            <label for="slider-rot-x">Kemiringan Vertikal (Pitch / X)</label>
-            <div class="calib-num-wrap">
-              <input type="number" id="num-rot-x" class="calib-num-input" min="-90" max="90" step="1" value="0" />
-              <span>°</span>
-            </div>
-          </div>
-          <input type="range" id="slider-rot-x" class="calib-range" min="-45" max="45" step="1" value="0" />
-        </div>
-
-        <!-- Slider Roll (Rotasi Z Horizon - -90 s/d 90) -->
-        <div class="calib-control-group">
-          <div class="calib-label-row">
-            <label for="slider-rot-z">Kemiringan Horizon (Roll / Z)</label>
-            <div class="calib-num-wrap">
-              <input type="number" id="num-rot-z" class="calib-num-input" min="-90" max="90" step="1" value="0" />
-              <span>°</span>
-            </div>
-          </div>
-          <input type="range" id="slider-rot-z" class="calib-range" min="-45" max="45" step="1" value="0" />
-        </div>
-
-        <!-- Tombol Bantu: Setel Arah Pandang Kamera Saat Ini Sebagai Depan -->
-        <button id="btn-align-camera-front" class="btn btn-outline-gold btn-sm btn-full" type="button"
-          title="Jadikan arah pandangan kamera Anda saat ini sebagai titik tengah/depan panorama">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10"></circle>
-            <circle cx="12" cy="12" r="3"></circle>
-            <line x1="12" y1="2" x2="12" y2="5"></line>
-            <line x1="12" y1="19" x2="12" y2="22"></line>
-            <line x1="2" y1="12" x2="5" y2="12"></line>
-            <line x1="19" y1="12" x2="22" y2="12"></line>
-          </svg>
-          <span>Jadikan Arah Pandang Saat Ini Sebagai Depan</span>
-        </button>
-
-        <!-- Baris Tombol Save & Reset -->
-        <div class="calib-action-row">
-          <button id="btn-save-calibration" class="btn btn-gold btn-sm calib-save-btn" type="button">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
-              <polyline points="17 21 17 13 7 13 7 21"></polyline>
-              <polyline points="7 3 7 8 15 8"></polyline>
-            </svg>
-            <span>Save Node Ini</span>
-          </button>
-          <button id="btn-reset-node-calib" class="btn btn-outline-gold btn-sm" type="button"
-            title="Kembalikan rotasi node ini ke 0 0 0">
-            Reset
-          </button>
-        </div>
-
-        <div class="calib-export-row">
-          <button id="btn-export-nodes-json" class="calib-link-btn" type="button"
-            title="Unduh file nodes.json yang sudah diperbarui">
-            ⬇ Unduh nodes.json
-          </button>
-          <button id="btn-copy-nodes-json" class="calib-link-btn" type="button"
-            title="Salin konfigurasi JSON ke Clipboard">
-            📋 Salin JSON
-          </button>
-        </div>
-      </div>
-    </div>
-  </aside>
-
   <!-- INTERACTIVE MINI-MAP HUD (BOTTOM LEFT) -->
   <aside id="minimap-panel" class="minimap-panel glass-panel hidden" aria-label="Denah Interaktif Museum">
     <div class="minimap-header">
@@ -383,7 +251,7 @@
         </svg>
       </button>
 
-      <div class="modal-tag-row">
+      <div id="artifact-modal-tags" class="modal-tag-row">
         <span id="artifact-modal-location" class="modal-tag">Node 1 • Halaman Depan</span>
         <span id="artifact-modal-year" class="modal-tag modal-tag-outline">1947</span>
       </div>
@@ -392,6 +260,11 @@
       <p id="artifact-modal-subtitle" class="modal-subtitle">Subjudul Koleksi</p>
 
       <div class="modal-divider"></div>
+
+      <div id="artifact-gallery" class="artifact-gallery hidden">
+        <img id="gallery-main" class="gallery-main" alt="Gambar informasi" />
+        <div id="gallery-thumbs" class="gallery-thumbs hidden"></div>
+      </div>
 
       <p id="artifact-modal-desc" class="modal-description">
         Deskripsi sejarah artefak akan tampil di sini.
@@ -536,7 +409,8 @@
     </a-entity>
   </a-scene>
 
-  <script src="app.js?v=7"></script>
+  <script src="hotspot-renderer.js?v=1"></script>
+  <script src="app.js?v=8"></script>
 </body>
 
 </html>

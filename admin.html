@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin — Virtual Tour Museum Brawijaya</title>
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  <link rel="stylesheet" href="admin.css?v=1" />
+</head>
+
+<body>
+  <!-- Blokir bila tidak dibuka dari localhost -->
+  <div id="admin-blocked" class="admin-blocked hidden">
+    <div class="blocked-card">
+      <h2>Mode admin hanya untuk lokal</h2>
+      <p>Halaman ini hanya dapat dipakai lewat XAMPP di komputer sendiri
+        (<code>http://localhost/...</code>). Setelah selesai mengedit, commit &amp; push ke GitHub agar Vercel
+        memperbarui situs.</p>
+    </div>
+  </div>
+
+  <aside id="admin-panel" class="admin-panel">
+    <header class="panel-header">
+      <div>
+        <h1>Mode Admin</h1>
+        <span id="save-status" class="save-status saved">Tersimpan</span>
+      </div>
+      <button id="btn-save" class="btn btn-primary" type="button">Simpan</button>
+    </header>
+
+    <div class="panel-scroll">
+      <!-- NODE -->
+      <section class="panel-section">
+        <h2>Node</h2>
+        <select id="node-select" class="field"></select>
+        <div class="minimap-box">
+          <svg id="admin-minimap" viewBox="-6 -6 112 112" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+      </section>
+
+      <!-- KALIBRASI PANORAMA -->
+      <section class="panel-section">
+        <h2>Kalibrasi Panorama <small id="calib-node-label"></small></h2>
+        <div id="calib-fields"></div>
+        <button id="btn-align-front" class="btn btn-outline btn-full" type="button">Jadikan arah pandang saat ini sebagai depan</button>
+        <button id="btn-reset-calib" class="btn btn-outline btn-full" type="button">Reset rotasi node ini</button>
+        <div class="hint">Mengubah rotasi panorama node aktif (yaw / pitch / roll).</div>
+      </section>
+
+      <!-- PENGATURAN GLOBAL -->
+      <section class="panel-section">
+        <h2>Global</h2>
+        <div id="global-fields"></div>
+        <div class="hint">Tinggi mata kamera saat foto 360° diambil. Atur agar panah pas menempel di lantai.</div>
+      </section>
+
+      <!-- ELEMEN -->
+      <section class="panel-section">
+        <h2>Elemen di Node Ini</h2>
+        <div id="element-list" class="element-list"></div>
+        <button id="btn-add-info" class="btn btn-outline btn-full" type="button">+ Tambah Informasi</button>
+      </section>
+
+      <!-- PROPERTI -->
+      <section class="panel-section">
+        <h2>Properti</h2>
+        <label class="place-toggle">
+          <input type="checkbox" id="chk-place" />
+          <span>Mode tempatkan: klik di panorama untuk memindahkan elemen terpilih</span>
+        </label>
+        <div id="properties" class="properties">
+          <div class="hint">Pilih penunjuk atau informasi di daftar / klik langsung di panorama.</div>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <a-scene id="vr-scene" loading-screen="enabled: false" vr-mode-ui="enabled: false"
+    renderer="antialias: true; colorManagement: true">
+    <a-assets>
+      <img id="ui-penunjuk-img" src="ui/ui_penunjuk.png" />
+      <img id="ui-informasi-img" src="ui/ui_informasi.png" />
+    </a-assets>
+
+    <a-sky id="panorama-sky" radius="500" segments-width="64" segments-height="64" rotation="0 0 0"
+      material="shader: flat; side: back; npot: true"></a-sky>
+
+    <a-entity id="hotspots-container"></a-entity>
+    <a-entity id="infomarkers-container"></a-entity>
+
+    <a-entity id="camera-rig" position="0 0 0">
+      <a-camera id="main-camera" position="0 1.6 0" fov="80" wasd-controls-enabled="false"
+        look-controls="reverseMouseDrag: false" cursor="rayOrigin: mouse; fuse: false"
+        raycaster="objects: .clickable"></a-camera>
+    </a-entity>
+  </a-scene>
+
+  <script src="hotspot-renderer.js?v=1"></script>
+  <script src="admin.js?v=1"></script>
+</body>
+
+</html>

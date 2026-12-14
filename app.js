@@ -7,21 +7,6 @@
   'use strict';
 
   // ============================================================================
-  // A-FRAME CUSTOM COMPONENT: BILLBOARD (Selalu menghadap kamera)
-  // ============================================================================
-  if (window.AFRAME && !AFRAME.components['look-at-camera']) {
-    AFRAME.registerComponent('look-at-camera', {
-      tick: function () {
-        const cameraEl = this.el.sceneEl && this.el.sceneEl.camera;
-        if (!cameraEl) return;
-        const camPos = new THREE.Vector3();
-        cameraEl.getWorldPosition(camPos);
-        this.el.object3D.lookAt(camPos);
-      }
-    });
-  }
-
-  // ============================================================================
   // STATE APLIKASI UTAMA
   // ============================================================================
   const AppState = {
@@ -40,8 +25,7 @@
     audioMuted: false,
     activeArtifact: null,
     audioCtx: null,
-    calibrationEnabled: false,
-    savedRotationsKey: 'museum_brawijaya_360_rotations_v1',
+    galleryIndex: 0,
     // Map<nodeId, { img: HTMLImageElement, texture: THREE.Texture | null }>
     textureCache: new Map()
   };
@@ -66,25 +50,7 @@
     iconSoundOn: document.getElementById('icon-sound-on'),
     iconSoundOff: document.getElementById('icon-sound-off'),
     btnOpenGuideHud: document.getElementById('btn-open-guide-hud'),
-    btnOpenSettings: document.getElementById('btn-open-settings'),
     btnEnterVR: document.getElementById('btn-enter-vr'),
-    settingsPanel: document.getElementById('settings-panel'),
-    btnCloseSettings: document.getElementById('btn-close-settings'),
-    chkEnableCalibration: document.getElementById('chk-enable-calibration'),
-    calibrationControls: document.getElementById('calibration-controls'),
-    calibNodeId: document.getElementById('calib-node-id'),
-    calibSavedBadge: document.getElementById('calib-saved-badge'),
-    sliderRotY: document.getElementById('slider-rot-y'),
-    sliderRotX: document.getElementById('slider-rot-x'),
-    sliderRotZ: document.getElementById('slider-rot-z'),
-    numRotY: document.getElementById('num-rot-y'),
-    numRotX: document.getElementById('num-rot-x'),
-    numRotZ: document.getElementById('num-rot-z'),
-    btnAlignCameraFront: document.getElementById('btn-align-camera-front'),
-    btnSaveCalibration: document.getElementById('btn-save-calibration'),
-    btnResetNodeCalib: document.getElementById('btn-reset-node-calib'),
-    btnExportNodesJson: document.getElementById('btn-export-nodes-json'),
-    btnCopyNodesJson: document.getElementById('btn-copy-nodes-json'),
     guidedBar: document.getElementById('guided-bar'),
     btnGuidedPrev: document.getElementById('btn-guided-prev'),
     btnGuidedNext: document.getElementById('btn-guided-next'),
@@ -97,6 +63,10 @@
     minimapNodes: document.getElementById('minimap-nodes'),
     artifactModal: document.getElementById('artifact-modal'),
     btnCloseArtifact: document.getElementById('btn-close-artifact'),
+    artifactModalTagRow: document.getElementById('artifact-modal-tags'),
+    artifactGallery: document.getElementById('artifact-gallery'),
+    galleryMain: document.getElementById('gallery-main'),
+    galleryThumbs: document.getElementById('gallery-thumbs'),
     artifactModalLocation: document.getElementById('artifact-modal-location'),
     artifactModalYear: document.getElementById('artifact-modal-year'),
     artifactModalTitle: document.getElementById('artifact-modal-title'),
@@ -220,220 +190,6 @@
     } catch (err) {
       console.warn('Menggunakan fallback topologi internal:', err);
       buildFallbackGraphData();
-    }
-    loadSavedRotationsFromStorage();
-  }
-
-  // ============================================================================
-  // FITUR SETELAN & KALIBRASI ROTASI 360 REAL-TIME + SAVE KONFIGURASI
-  // ============================================================================
-  function parseRotationString(rotStr) {
-    if (!rotStr || typeof rotStr !== 'string') return { x: 0, y: 0, z: 0 };
-    const parts = rotStr.trim().split(/\s+/).map(Number);
-    return {
-      x: Number.isFinite(parts[0]) ? parts[0] : 0,
-      y: Number.isFinite(parts[1]) ? parts[1] : 0,
-      z: Number.isFinite(parts[2]) ? parts[2] : 0
-    };
-  }
-
-  function formatRotationString(x, y, z) {
-    const rx = Math.round(Number(x) || 0);
-    const ry = Math.round(Number(y) || 0);
-    const rz = Math.round(Number(z) || 0);
-    return `${rx} ${ry} ${rz}`;
-  }
-
-  function getSavedRotationsMap() {
-    try {
-      const raw = localStorage.getItem(AppState.savedRotationsKey);
-      return raw ? JSON.parse(raw) : {};
-    } catch (_) {
-      return {};
-    }
-  }
-
-  function loadSavedRotationsFromStorage() {
-    const savedMap = getSavedRotationsMap();
-    let hasUnsyncedChanges = false;
-    Object.keys(savedMap).forEach((nodeId) => {
-      if (AppState.nodesData[nodeId] && typeof savedMap[nodeId] === 'string') {
-        if (AppState.nodesData[nodeId].defaultRotation !== savedMap[nodeId]) {
-          hasUnsyncedChanges = true;
-        }
-        AppState.nodesData[nodeId].defaultRotation = savedMap[nodeId];
-      }
-    });
-
-    // Jika ada kalibrasi di localStorage yang belum tertulis ke data/nodes.json, sinkronkan otomatis ke server lokal
-    if (hasUnsyncedChanges) {
-      persistNodesJsonToServer();
-    }
-  }
-
-  async function persistNodesJsonToServer() {
-    const isLocalhost = ['localhost', '127.0.0.1', '::1'].includes(window.location.hostname) ||
-      window.location.hostname.startsWith('192.168.');
-    if (!isLocalhost) return false;
-
-    try {
-      const jsonStr = buildFullExportJsonString();
-      const res = await fetch('save_nodes.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: jsonStr
-      });
-      if (!res.ok) return false;
-      const result = await res.json();
-      return Boolean(result && result.ok);
-    } catch (_) {
-      return false;
-    }
-  }
-
-  function syncCalibrationControlsWithNode(nodeId) {
-    const node = AppState.nodesData[nodeId];
-    if (!node || !DOM.calibNodeId) return;
-
-    DOM.calibNodeId.textContent = `Node ${nodeId}`;
-    const rot = parseRotationString(node.defaultRotation || '0 0 0');
-
-    DOM.sliderRotX.value = rot.x;
-    DOM.sliderRotY.value = rot.y;
-    DOM.sliderRotZ.value = rot.z;
-    DOM.numRotX.value = rot.x;
-    DOM.numRotY.value = rot.y;
-    DOM.numRotZ.value = rot.z;
-
-    const savedMap = getSavedRotationsMap();
-    const isSaved = Boolean(savedMap[nodeId]);
-    DOM.calibSavedBadge.classList.toggle('hidden', !isSaved);
-    if (isSaved) {
-      DOM.calibSavedBadge.textContent = 'Tersimpan';
-    }
-  }
-
-  function applyRealtimeSkyRotation(x, y, z) {
-    const rotStr = formatRotationString(x, y, z);
-    DOM.sky.setAttribute('rotation', rotStr);
-
-    const node = AppState.nodesData[AppState.currentNodeId];
-    if (node) {
-      node.defaultRotation = rotStr;
-    }
-  }
-
-  function saveCurrentNodeCalibration() {
-    const nodeId = AppState.currentNodeId;
-    const node = AppState.nodesData[nodeId];
-    if (!node) return;
-
-    const rotStr = formatRotationString(DOM.numRotX.value, DOM.numRotY.value, DOM.numRotZ.value);
-    node.defaultRotation = rotStr;
-    DOM.sky.setAttribute('rotation', rotStr);
-
-    try {
-      const savedMap = getSavedRotationsMap();
-      savedMap[nodeId] = rotStr;
-      localStorage.setItem(AppState.savedRotationsKey, JSON.stringify(savedMap));
-    } catch (err) {
-      console.warn('Gagal menyimpan ke localStorage:', err);
-    }
-
-    DOM.calibSavedBadge.textContent = 'Tersimpan ✓';
-    DOM.calibSavedBadge.classList.remove('hidden');
-    playUiChime(760, 0.16);
-
-    persistNodesJsonToServer().then((savedToDisk) => {
-      if (savedToDisk && DOM.calibSavedBadge) {
-        DOM.calibSavedBadge.textContent = 'Tersimpan di nodes.json ✓';
-      }
-    });
-  }
-
-  function resetCurrentNodeCalibration() {
-    const nodeId = AppState.currentNodeId;
-    const node = AppState.nodesData[nodeId];
-    if (!node) return;
-
-    node.defaultRotation = '0 0 0';
-    DOM.sky.setAttribute('rotation', '0 0 0');
-
-    try {
-      const savedMap = getSavedRotationsMap();
-      delete savedMap[nodeId];
-      localStorage.setItem(AppState.savedRotationsKey, JSON.stringify(savedMap));
-    } catch (_) {}
-
-    persistNodesJsonToServer();
-    syncCalibrationControlsWithNode(nodeId);
-    playUiChime(440, 0.12);
-  }
-
-  function alignCurrentCameraAsFront() {
-    const lookControls = DOM.mainCamera.components && DOM.mainCamera.components['look-controls'];
-    const currentSkyRot = parseRotationString(
-      (AppState.nodesData[AppState.currentNodeId] && AppState.nodesData[AppState.currentNodeId].defaultRotation) || '0 0 0'
-    );
-
-    let camYawDeg = 0;
-    if (lookControls && lookControls.yawObject) {
-      camYawDeg = THREE.MathUtils.radToDeg(lookControls.yawObject.rotation.y);
-    } else {
-      const camRot = DOM.mainCamera.getAttribute('rotation') || { x: 0, y: 0, z: 0 };
-      camYawDeg = camRot.y || 0;
-    }
-
-    // Geser rotasi Y sky sebesar sudut pandang kamera saat ini, lalu reset kamera ke depan (0)
-    let newYaw = Math.round(currentSkyRot.y - camYawDeg);
-    while (newYaw > 180) newYaw -= 360;
-    while (newYaw < -180) newYaw += 360;
-
-    if (lookControls && lookControls.yawObject && lookControls.pitchObject) {
-      lookControls.yawObject.rotation.y = 0;
-      lookControls.pitchObject.rotation.x = 0;
-    }
-
-    DOM.sliderRotY.value = newYaw;
-    DOM.numRotY.value = newYaw;
-    applyRealtimeSkyRotation(DOM.numRotX.value, newYaw, DOM.numRotZ.value);
-    playUiChime(660, 0.12);
-  }
-
-  function buildFullExportJsonString() {
-    const payload = {
-      meta: AppState.meta,
-      nodes: AppState.nodesData
-    };
-    return JSON.stringify(payload, null, 2);
-  }
-
-  function downloadUpdatedNodesJson() {
-    const jsonStr = buildFullExportJsonString();
-    const blob = new Blob([jsonStr], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'nodes.json';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    playUiChime(700, 0.15);
-  }
-
-  async function copyUpdatedNodesJson() {
-    const jsonStr = buildFullExportJsonString();
-    try {
-      await navigator.clipboard.writeText(jsonStr);
-      const originalText = DOM.btnCopyNodesJson.textContent;
-      DOM.btnCopyNodesJson.textContent = '✓ Tersalin!';
-      setTimeout(() => {
-        DOM.btnCopyNodesJson.textContent = originalText;
-      }, 1800);
-      playUiChime(720, 0.12);
-    } catch (_) {
-      downloadUpdatedNodesJson();
     }
   }
 
@@ -606,131 +362,16 @@
   }
 
   // ============================================================================
-  // KONVERSI KOORDINAT BOLA (YAW, PITCH, RADIUS) -> VEKTOR 3D (X, Y, Z)
+  // RENDER HOTSPOT NAVIGASI (REBAH DI LANTAI) & MARKER INFO (renderer bersama)
   // ============================================================================
-  function sphericalToCartesian(yawDeg, pitchDeg, radius) {
-    const yawRad = THREE.MathUtils.degToRad(yawDeg);
-    const pitchRad = THREE.MathUtils.degToRad(pitchDeg);
-    // Di A-Frame: -Z adalah arah depan (yaw 0), +X kanan (yaw 90)
-    const x = radius * Math.cos(pitchRad) * Math.sin(yawRad);
-    const y = radius * Math.sin(pitchRad) + 1.45;
-    const z = -radius * Math.cos(pitchRad) * Math.cos(yawRad);
-    return { x, y, z };
-  }
-
-  // ============================================================================
-  // RENDER HOTSPOT NAVIGASI 3D & MARKER INFO ARTEFAK
-  // ============================================================================
-  function clearContainer(containerEl) {
-    while (containerEl.firstChild) {
-      containerEl.removeChild(containerEl.firstChild);
-    }
-  }
-
   function renderSpatialHotspots(node) {
-    clearContainer(DOM.hotspotsContainer);
-    clearContainer(DOM.infoMarkersContainer);
-
-    if (!node) return;
-
-    // Pastikan seluruh tetangga memiliki definisi hotspot (auto-distribute yaw jika belum ada)
-    const definedHotspots = Array.isArray(node.hotspots) && node.hotspots.length > 0
-      ? node.hotspots
-      : (node.neighbors || []).map((targetId, idx, arr) => ({
-          target: targetId,
-          yaw: Math.round((360 / Math.max(arr.length, 1)) * idx),
-          pitch: -6,
-          label: `Menuju Node ${targetId}`
-        }));
-
-    // 1. Buat Hotspot Panah Navigasi 3D (menggunakan ui/ui_penunjuk.png)
-    definedHotspots.forEach((hs) => {
-      const pos = sphericalToCartesian(hs.yaw, hs.pitch !== undefined ? hs.pitch : -6, 4.4);
-
-      const wrapper = document.createElement('a-entity');
-      wrapper.setAttribute('position', `${pos.x.toFixed(3)} ${pos.y.toFixed(3)} ${pos.z.toFixed(3)}`);
-      wrapper.setAttribute('look-at-camera', '');
-
-      // Hitbox klik & gaze dengan gambar ui_penunjuk.png (sedikit tertidur agar menyatu dengan lantai/map)
-      const hitPlane = document.createElement('a-plane');
-      hitPlane.classList.add('clickable');
-      hitPlane.setAttribute('width', '0.96');
-      hitPlane.setAttribute('height', '0.96');
-      hitPlane.setAttribute('rotation', '-52 0 0');
-      hitPlane.setAttribute(
-        'material',
-        'src: #ui-penunjuk-img; transparent: true; alphaTest: 0.01; shader: flat; side: double; opacity: 0.5'
-      );
-      hitPlane.setAttribute(
-        'animation__pulse',
-        'property: scale; dir: alternate; dur: 1100; easing: easeInOutSine; loop: true; to: 1.07 1.07 1.07'
-      );
-
-      // Latar lingkaran gelap halus di belakang ikon agar kontras di area terang
-      const iconBackdrop = document.createElement('a-circle');
-      iconBackdrop.setAttribute('radius', '0.46');
-      iconBackdrop.setAttribute('position', '0 0 -0.01');
-      iconBackdrop.setAttribute('material', 'color: #0B0D10; opacity: 0.25; shader: flat; side: double');
-      hitPlane.appendChild(iconBackdrop);
-
-      // Interaksi Hover & Gaze (50% idle -> 100% saat hover)
-      hitPlane.addEventListener('mouseenter', () => {
-        hitPlane.setAttribute('material', 'opacity', 1);
-        iconBackdrop.setAttribute('material', 'opacity', 0.55);
-        playUiChime(640, 0.07);
-      });
-
-      hitPlane.addEventListener('mouseleave', () => {
-        hitPlane.setAttribute('material', 'opacity', 0.5);
-        iconBackdrop.setAttribute('material', 'opacity', 0.25);
-      });
-
-      hitPlane.addEventListener('click', () => {
-        navigateToNode(hs.target);
-      });
-
-      wrapper.appendChild(hitPlane);
-      DOM.hotspotsContainer.appendChild(wrapper);
-    });
-
-    // 2. Buat Info Marker Artefak 3D (menggunakan ui/ui_informasi.png)
-    (node.infoMarkers || []).forEach((marker) => {
-      const pos = sphericalToCartesian(marker.yaw || 0, marker.pitch || 2, 4.1);
-
-      const wrapper = document.createElement('a-entity');
-      wrapper.setAttribute('position', `${pos.x.toFixed(3)} ${pos.y.toFixed(3)} ${pos.z.toFixed(3)}`);
-      wrapper.setAttribute('look-at-camera', '');
-
-      const infoPlane = document.createElement('a-plane');
-      infoPlane.classList.add('clickable');
-      infoPlane.setAttribute('width', '0.86');
-      infoPlane.setAttribute('height', '0.86');
-      infoPlane.setAttribute(
-        'material',
-        'src: #ui-informasi-img; transparent: true; alphaTest: 0.05; shader: flat; side: double; opacity: 0.5'
-      );
-      infoPlane.setAttribute(
-        'animation__float',
-        'property: position; dir: alternate; dur: 1400; easing: easeInOutSine; loop: true; from: 0 -0.05 0; to: 0 0.07 0'
-      );
-
-      infoPlane.addEventListener('mouseenter', () => {
-        infoPlane.setAttribute('scale', '1.12 1.12 1.12');
-        infoPlane.setAttribute('material', 'opacity', 1);
-        playUiChime(740, 0.08);
-      });
-
-      infoPlane.addEventListener('mouseleave', () => {
-        infoPlane.setAttribute('scale', '1 1 1');
-        infoPlane.setAttribute('material', 'opacity', 0.5);
-      });
-
-      infoPlane.addEventListener('click', () => {
-        openArtifactModal(marker);
-      });
-
-      wrapper.appendChild(infoPlane);
-      DOM.infoMarkersContainer.appendChild(wrapper);
+    HotspotRenderer.renderNode(node, {
+      navContainer: DOM.hotspotsContainer,
+      infoContainer: DOM.infoMarkersContainer,
+      cameraHeight: AppState.meta && AppState.meta.cameraHeight,
+      onNavClick: (hs) => navigateToNode(hs.target),
+      onInfoClick: (marker) => openArtifactModal(marker),
+      onHover: (kind) => playUiChime(kind === 'info' ? 740 : 640, 0.07)
     });
   }
 
@@ -760,7 +401,6 @@
       applyPanoramaToSky(targetNodeId, texEntry);
       renderSpatialHotspots(AppState.nodesData[targetNodeId]);
       updateHudAndMinimap(targetNodeId);
-      syncCalibrationControlsWithNode(targetNodeId);
       manageNeighborMemory(targetNodeId);
 
       if (options.openInfoId) {
@@ -917,11 +557,17 @@
     AppState.activeArtifact = marker;
     stopAudioGuide();
 
-    DOM.artifactModalLocation.textContent = marker.location || `Node ${AppState.currentNodeId}`;
-    DOM.artifactModalYear.textContent = marker.year || 'Koleksi Sejarah';
-    DOM.artifactModalTitle.textContent = marker.title;
+    // Field opsional: sembunyikan bila kosong
+    DOM.artifactModalLocation.textContent = marker.location || '';
+    DOM.artifactModalLocation.classList.toggle('hidden', !marker.location);
+    DOM.artifactModalYear.textContent = marker.year || '';
+    DOM.artifactModalYear.classList.toggle('hidden', !marker.year);
+    DOM.artifactModalTagRow.classList.toggle('hidden', !marker.location && !marker.year);
+    DOM.artifactModalTitle.textContent = marker.title || '';
     DOM.artifactModalSubtitle.textContent = marker.subtitle || '';
+    DOM.artifactModalSubtitle.classList.toggle('hidden', !marker.subtitle);
     DOM.artifactModalDesc.textContent = marker.description || '';
+    renderArtifactGallery(marker.images);
 
     if (marker.audioSrc) {
       DOM.artifactAudioEl.src = marker.audioSrc;
@@ -933,6 +579,31 @@
     DOM.audioWaveIndicator.classList.remove('playing');
     DOM.artifactModal.classList.remove('hidden');
     playUiChime(680, 0.14);
+  }
+
+  function renderArtifactGallery(images) {
+    const list = Array.isArray(images) ? images.filter(Boolean) : [];
+    DOM.artifactGallery.classList.toggle('hidden', list.length === 0);
+    DOM.galleryMain.removeAttribute('src');
+    DOM.galleryThumbs.innerHTML = '';
+    if (list.length === 0) return;
+
+    const show = (idx) => {
+      DOM.galleryMain.src = list[idx];
+      Array.from(DOM.galleryThumbs.children).forEach((t, i) => t.classList.toggle('active', i === idx));
+    };
+
+    list.forEach((src, idx) => {
+      const thumb = document.createElement('img');
+      thumb.src = src;
+      thumb.alt = `Gambar ${idx + 1}`;
+      thumb.loading = 'lazy';
+      thumb.className = 'gallery-thumb';
+      thumb.addEventListener('click', () => show(idx));
+      DOM.galleryThumbs.appendChild(thumb);
+    });
+    DOM.galleryThumbs.classList.toggle('hidden', list.length < 2);
+    show(0);
   }
 
   function closeArtifactModal() {
@@ -1206,71 +877,6 @@
         DOM.scene.enterVR();
       }
     });
-
-    // Panel Setelan & Kalibrasi Rotasi 360 Real-Time
-    DOM.btnOpenSettings.addEventListener('click', () => {
-      const isHidden = DOM.settingsPanel.classList.toggle('hidden');
-      DOM.btnOpenSettings.classList.toggle('active', !isHidden);
-      if (!isHidden) {
-        syncCalibrationControlsWithNode(AppState.currentNodeId);
-      }
-    });
-
-    DOM.btnCloseSettings.addEventListener('click', () => {
-      DOM.settingsPanel.classList.add('hidden');
-      DOM.btnOpenSettings.classList.remove('active');
-    });
-
-    DOM.chkEnableCalibration.addEventListener('change', (e) => {
-      AppState.calibrationEnabled = e.target.checked;
-      DOM.calibrationControls.classList.toggle('disabled-panel', !AppState.calibrationEnabled);
-      if (AppState.calibrationEnabled) {
-        syncCalibrationControlsWithNode(AppState.currentNodeId);
-        playUiChime(640, 0.1);
-      }
-    });
-
-    const handleRealtimeInput = (axis, value) => {
-      if (!AppState.calibrationEnabled) return;
-      let val = Number(value) || 0;
-      if (axis === 'y') {
-        DOM.sliderRotY.value = Math.max(-180, Math.min(180, val));
-        DOM.numRotY.value = val;
-      } else if (axis === 'x') {
-        DOM.sliderRotX.value = Math.max(-45, Math.min(45, val));
-        DOM.numRotX.value = val;
-      } else if (axis === 'z') {
-        DOM.sliderRotZ.value = Math.max(-45, Math.min(45, val));
-        DOM.numRotZ.value = val;
-      }
-      DOM.calibSavedBadge.classList.add('hidden');
-      applyRealtimeSkyRotation(DOM.numRotX.value, DOM.numRotY.value, DOM.numRotZ.value);
-    };
-
-    DOM.sliderRotY.addEventListener('input', (e) => handleRealtimeInput('y', e.target.value));
-    DOM.numRotY.addEventListener('input', (e) => handleRealtimeInput('y', e.target.value));
-    DOM.sliderRotX.addEventListener('input', (e) => handleRealtimeInput('x', e.target.value));
-    DOM.numRotX.addEventListener('input', (e) => handleRealtimeInput('x', e.target.value));
-    DOM.sliderRotZ.addEventListener('input', (e) => handleRealtimeInput('z', e.target.value));
-    DOM.numRotZ.addEventListener('input', (e) => handleRealtimeInput('z', e.target.value));
-
-    DOM.btnAlignCameraFront.addEventListener('click', () => {
-      if (!AppState.calibrationEnabled) return;
-      alignCurrentCameraAsFront();
-    });
-
-    DOM.btnSaveCalibration.addEventListener('click', () => {
-      if (!AppState.calibrationEnabled) return;
-      saveCurrentNodeCalibration();
-    });
-
-    DOM.btnResetNodeCalib.addEventListener('click', () => {
-      if (!AppState.calibrationEnabled) return;
-      resetCurrentNodeCalibration();
-    });
-
-    DOM.btnExportNodesJson.addEventListener('click', downloadUpdatedNodesJson);
-    DOM.btnCopyNodesJson.addEventListener('click', copyUpdatedNodesJson);
 
     // Toggle Ciutkan/Perluas Mini-Map
     DOM.btnToggleMinimap.addEventListener('click', () => {

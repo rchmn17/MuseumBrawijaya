@@ -1,0 +1,3 @@
+# Backup nodes.json hanya di laptop
+data/backup/
+data/nodes.json.tmp

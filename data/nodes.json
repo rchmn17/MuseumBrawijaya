@@ -2,6 +2,7 @@
   "meta": {
     "title": "Virtual Tour Museum Brawijaya 360°",
     "startNode": "1",
+    "cameraHeight": 1.5,
     "imageFormat": "image360/{id}.JPG",
     "assetVersion": "2026112702",
     "guidedTourOrder": [
